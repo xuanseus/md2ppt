@@ -18,6 +18,7 @@
     "docs": "node scripts/reference.mjs",
     "docs:check": "node scripts/reference.mjs --check",
     "check:deck": "node scripts/player.mjs --check",
+    "md2ppt": "node scripts/author.mjs",
     "test:live": "node scripts/verify-live.mjs",
     "check": "npm run typecheck && npm test && npm run docs:check && npm run test:live && npm run build && node scripts/verify-build.mjs"
   },
