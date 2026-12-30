@@ -1,0 +1,136 @@
+/* Material is reserved for controls, while each kit keeps its own paper,
+   typography and silhouettes on the presentation plane. */
+.md-stage {
+  --glide: cubic-bezier(.2,.76,.22,1);
+  --spring: cubic-bezier(.18,.86,.32,1.2);
+  --shine: #ffffff15;
+  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --wash: color-mix(in srgb, var(--accent) 11%, transparent);
+  --wash-edge: color-mix(in srgb, var(--accent) 43%, transparent);
+  --muted-panel: color-mix(in srgb, var(--panel) 55%, var(--paper));
+  --control-round: 1.6em;
+  --elevation: inset 0 1px var(--shine), 0 .16em .45em #0000000a, 0 .82em 2em #00000012;
+  --signal: color-mix(in srgb, var(--accent), var(--ink) 15%);
+}
+.md-stage[data-light] { --shine: #ffffffac; --hairline: color-mix(in srgb, var(--ink) 16%, transparent) }
+.md-stage[data-kit=beats] { --tile-radius: 1.2em; --panel-shadow: var(--elevation) }
+.md-stage[data-kit=beats] .md-tile:not([data-tone]) { border-color: var(--hairline) }
+.md-stage:is([data-kit=holo],[data-kit=cyberpunk],[data-kit=shuimo]) { --control-round: .32em }
+.md-stage:is([data-kit=pixel-ui],[data-kit=pixelium]) { --control-round: .18em; --glide: steps(7) }
+.md-stage[data-kit=shuimo] .w-head h2 { letter-spacing: .055em }
+.md-stage .md-heading { text-wrap: pretty }
+.md-stage .md-tile :is(h2,h3), .md-stage .w-figure { text-wrap: balance; font-kerning: normal }
+.md-stage .w-head { row-gap: .52em; margin-bottom: .45em }
+.md-stage .w-head h2 { letter-spacing: -.03em; font-weight: 710 }
+.md-stage .w-head > small { font: 550 .83em/1.35 var(--sans); font-variant-numeric: tabular-nums }
+.md-stage .w-tag { background: var(--faint); border-color: transparent }
+.md-stage .w-panel { border-radius: clamp(.1em, calc(var(--tile-radius) - .42em), .95em) }
+.md-stage .w-bar > i { border-radius: inherit; transition: width .4s var(--glide), background-color .22s }
+.md-stage .w-value { background: var(--muted-panel); transition: border-color .2s, box-shadow .2s }
+.md-stage .w-value:focus-visible { border-color: var(--strong); box-shadow: 0 0 0 .16em var(--wash) }
+.md-stage .w-code { box-shadow: inset 0 1px #ffffff0d; tab-size: 2 }
+.md-stage .md-action, .md-stage .w-primary {
+  border-radius: var(--control-round);
+  transition: color .2s, background-color .2s, box-shadow .2s, border-color .2s, transform .23s var(--spring);
+}
+.md-stage .w-primary { box-shadow: inset 0 1px #ffffff5c, 0 .14em .48em var(--wash) }
+.md-stage .md-action:hover:enabled { background-color: var(--wash); border-color: var(--wash-edge) }
+.md-stage .w-choice { border-radius: min(var(--control-round), .82em); border-color: var(--hairline) }
+.md-stage .w-choice[aria-pressed=true], .md-stage .w-choice[aria-current=step] {
+  border-color: var(--wash-edge); background-color: var(--wash); box-shadow: inset 0 0 0 1px var(--wash-edge);
+}
+.md-stage .w-switch, .md-stage .tabs [role=tablist] {
+  display: flex; align-items: stretch; flex-wrap: wrap; gap: .2em; width: fit-content; max-width: 100%;
+  border: 1px solid var(--hairline); border-radius: var(--control-round); background: var(--faint);
+  padding: .24em; box-shadow: inset 0 1px .18em var(--shade);
+}
+.md-stage :is(.w-switch, .tabs [role=tablist]) > button {
+  position: relative; isolation: isolate; border-radius: max(.12em, var(--control-round) - .23em);
+  color: var(--sub); background: transparent; padding: .46em 1em; font-weight: 600; transition: color .2s;
+}
+.md-stage :is(.w-switch, .tabs [role=tablist]) > button:is([aria-pressed=true],[aria-selected=true]) {
+  color: var(--accent-ink); background: transparent; font-weight: 600;
+}
+.md-stage .selection-lens {
+  position: absolute; inset: 0; width: auto; height: auto; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(165deg, #ffffff21, transparent 55%), var(--accent);
+  box-shadow: inset 0 1px #ffffff52, 0 .11em .3em #0002;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .md-stage:not(.md-still) :is(.md-action,.w-primary,.w-choice,.w-switch button,[role=tab]):active:enabled {
+    scale: .96; transition: scale .09s;
+  }
+}
+@media (hover: hover) {
+  .md-stage .w-choice:enabled:hover { background-color: var(--wash); border-color: var(--wash-edge) }
+  .md-stage:not(.md-still) .w-choice:hover:enabled { transform: translateY(-.075em) }
+}
+/* Range track and thumb share the same center, even at either endpoint. */
+.md-stage input[type=range].w-range {
+  --rail: var(--accent);
+  --track: linear-gradient(to right, var(--rail) var(--portion), var(--hairline) var(--portion));
+  appearance: none; display: block; background: transparent; border: 0; margin: 0; width: 100%;
+  height: 1.85em; padding: 0; border-radius: 2em; cursor: ew-resize;
+}
+.md-stage .w-range::-webkit-slider-runnable-track { height: .35em; background: var(--track); border-radius: 1em }
+.md-stage .w-range::-moz-range-track { height: .35em; background: var(--track); border-radius: 1em }
+.md-stage .w-range::-webkit-slider-thumb {
+  appearance: none; width: 1.32em; height: 1.16em; margin-top: -.405em; border-radius: 2em;
+  font-size: inherit; background: #fff; border: 1px solid #0002; box-shadow: 0 .12em .38em #0003, 0 .02em .06em #0002;
+  transition: transform .22s var(--spring), box-shadow .22s;
+}
+.md-stage .w-range::-moz-range-thumb {
+  width: 1.32em; height: 1.16em; border-radius: 2em; background: #fff; border: 1px solid #0002;
+  box-shadow: 0 .12em .38em #0003; transition: transform .22s var(--spring);
+}
+.md-stage .w-range:active::-webkit-slider-thumb { transform: scale(1.17); box-shadow: 0 0 0 .3em var(--wash), 0 .14em .45em #0004 }
+.md-stage .w-range:active::-moz-range-thumb { transform: scale(1.17) }
+.md-stage .w-range:disabled { opacity: .55; cursor: default }
+@media (forced-colors: active) {
+  .md-stage input[type=range].w-range { appearance: auto }
+  .md-stage .w-range::-webkit-slider-thumb { appearance: auto }
+  .md-stage .selection-lens { outline: 2px solid Highlight }
+}
+
+/* The same frame can wrap a hand-written grid or a supplied layout. */
+.md-grid[data-frame=sheet] {
+  padding: .62em; background: var(--panel); border: var(--border-width) solid var(--hairline);
+  border-radius: calc(var(--tile-radius) + .62em); box-shadow: var(--panel-shadow);
+}
+.md-grid[data-frame=sheet] > .md-node > .md-tile:not([data-tone=accent],.photo,.hero) {
+  box-shadow: none; border-color: transparent; background-color: var(--muted-panel);
+}
+.md-grid[data-frame=ruled] > .md-node {
+  padding-top: .84em; border-top: .15em solid var(--hairline);
+}
+.md-grid[data-frame=ruled] > .md-node:first-child { border-color: var(--accent) }
+.md-grid[data-frame=ruled] > .md-node > :is(.feature-card[data-tone=normal]:not(.photo),.quote) {
+  padding-inline: .5em; background: none; box-shadow: none; border: none;
+}
+.md-grid[data-frame=ruled] > .md-node > .feature-card .feature-label { margin-bottom: auto }
+.md-grid[data-frame=ruled] > .md-node > .feature-card .md-stack { gap: .82em }
+@keyframes canvas-focus { from { scale: 1.07; opacity: .72 } to { scale: 1; opacity: 1 } }
+@keyframes stage-check { from { stroke-dashoffset: 32 } to { stroke-dashoffset: 0 } }
+/* Keep the first row compact when a report has another row of charts. */
+@container stage (aspect-ratio >= 5/4) {
+  .md-grid:not(.md-bento):has(> :nth-child(4)) > .md-node > :is(.metric,.progress,.donut,.targets) {
+    padding: 1em 1.18em; gap: .58em;
+  }
+  .md-grid:not(.md-bento):has(> :nth-child(4)) > .md-node > .metric:not(:has(.md-prose)) {
+    flex-flow: row wrap; align-items: center;
+  }
+  .md-grid:not(.md-bento):has(> :nth-child(4)) .metric-value { font-size: clamp(1.55em,13cqw,3em) }
+}
+@keyframes stage-tick { 0% { scale: .8 } 62% { scale: 1.08 } 100% { scale: 1 } }
+@keyframes stage-settle { from { opacity: 0; translate: 0 .45em } to { opacity: 1; translate: 0 0 } }
+/* A wipe keeps non-scaling SVG strokes continuous at any presentation zoom. */
+@keyframes stage-reveal-line { from { clip-path: inset(-1em 100% -1em -1em) } to { clip-path: inset(-1em) } }
+@keyframes stage-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes stage-scan { from { scale: 0 1 } to { scale: 1 1 } }
+@keyframes stage-rise { from { scale: 1 0 } to { scale: 1 1 } }
+.md-stage .w-fade { animation: stage-settle .32s var(--glide) backwards }
+.md-stage .lucide-check path { stroke-dasharray: 32; animation: stage-check .34s var(--glide) backwards }
+@container stage (aspect-ratio < 1/1) {
+  .md-stage .w-switch, .md-stage .tabs [role=tablist] { border-radius: .9em }
+  .md-stage :is(.w-switch, .tabs [role=tablist]) > button { border-radius: .64em }
+}

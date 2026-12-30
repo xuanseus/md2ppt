@@ -1,0 +1,56 @@
+/* Shared controls scale in em with the presentation. Deliberately scoped away from editor UI. */
+.md-stage .w-head { display: flex; align-items: center; justify-content: space-between; gap: .7em; flex-wrap: wrap; margin-bottom: .36em }
+.md-stage .w-head h2 { font-size: 1.38em; font-family: var(--heading-font); line-height: 1.26; letter-spacing: -.02em }
+.md-stage .w-head small { color: var(--sub) }
+.md-stage .w-line { display: flex; align-items: center; flex-wrap: wrap; gap: .8em }
+.md-stage .w-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8em }
+.md-stage .w-col { display: flex; flex-direction: column; gap: .75em; min-width: 0 }
+.md-stage .w-panel { background: var(--faint); padding: 1em 1.1em; border-radius: calc(var(--tile-radius)*.68); min-width: 0 }
+.md-stage .w-note { color: var(--sub); font-size: .91em; line-height: 1.65 }
+.md-stage .w-figure { font-size: 2.25em; font-weight: 710; color: var(--strong); line-height: 1.18; letter-spacing: -.04em }
+.md-stage .w-unit { font-size: .49em; color: var(--sub); margin-left: .28em; letter-spacing: 0 }
+.md-stage .w-mono { color: var(--sub); font: .84em var(--mono); letter-spacing: .06em }
+.md-stage .w-tag {
+  display: inline-flex; align-items: center; gap: .42em; border: 1px solid var(--rule);
+  padding: .28em .68em; color: var(--sub); border-radius: 1.2em; font-size: .87em;
+}
+.md-stage .w-choice {
+  border-radius: .72em; padding: .7em 1em; display: flex; align-items: center; gap: .82em;
+  text-align: left; min-width: 0; background: var(--faint); border: 1px solid transparent;
+  transition: border-color .22s, background-color .22s, color .22s, transform .22s;
+}
+.md-stage .w-choice:hover:enabled { border-color: var(--accent) }
+.md-stage .w-choice:is([aria-current=step],[aria-pressed=true],.active) {
+  color: var(--strong); background-color: color-mix(in srgb, var(--accent) 13%,transparent); border-color: var(--accent);
+}
+.md-stage .w-choice:disabled, .md-stage .w-primary:disabled { opacity: .5 }
+.md-stage .w-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  background: var(--accent); color: var(--accent-ink); font-weight: 650; border-radius: .6em;
+  min-height: 2.48em; padding: .48em 1em; text-decoration: none; transition: filter .18s, transform .18s;
+}
+.md-stage .w-primary:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-.09em) }
+.md-stage .w-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .24em; padding: .26em; border-radius: .65em; width: fit-content; background: var(--faint); max-width: 100%; font-size: .9em }
+.md-stage .w-switch button { display: flex; justify-content: center; align-items: center; gap: .4em; padding: .4em .85em; border-radius: .48em; color: var(--sub); transition: color .2s, background .2s }
+.md-stage .w-switch button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); font-weight: 600 }
+.md-stage .w-switch button:not([aria-pressed=true]):hover { background: var(--faint); color: var(--ink) }
+.md-stage .w-value { min-width: 0; border: 1px solid var(--rule); padding: .55em .76em; color: var(--ink); border-radius: .52em; background: var(--paper); font-size: 1em }
+.md-stage .w-range { width: 100%; height: 1.65em; min-width: 0; font-size: inherit; accent-color: var(--accent); cursor: ew-resize; padding: 0 }
+.md-stage .w-code { white-space: pre-wrap; font: .92em/1.68 var(--mono); color: #f2f3fa; background: #15171b; padding: 1.2em; border-radius: .76em; overflow-wrap: anywhere }
+.md-stage .w-bar { flex: 1; min-width: 0; height: .5em; border-radius: 1em; overflow: hidden; background: var(--rule) }
+.md-stage .w-bar > i { display: block; height: 100%; background: var(--accent); transition: width .36s; transform-origin: left; animation: w-grow .64s ease-out both }
+.md-stage .w-fade { animation: appear-up .28s ease-out both }
+.md-stage .w-ok { color: var(--good) }
+.md-stage .w-bad { color: var(--bad) }
+.md-stage .w-grid2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1em }
+.md-stage .w-grid3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1em }
+.md-stage .w-responsive { display: grid; gap: 1em; grid-template-columns: repeat(auto-fit,minmax(min(100%,10em),1fr)) }
+.md-stage .w-list { list-style: none; display: grid; gap: .55em }
+.md-stage .w-line > strong, .md-stage .w-row > strong { font-weight: 650 }
+.md-stage .w-photo { width: 100%; display: block; object-fit: cover; border-radius: var(--tile-radius) }
+.md-stage .w-border { border: var(--border-width) solid var(--rule); border-radius: var(--tile-radius) }
+@container (width < 25em) {
+  .md-stage .w-grid2, .md-stage .w-grid3 { grid-template-columns: minmax(0,1fr) }
+}
+@keyframes w-grow { from { transform: scaleX(0) } }
+@keyframes w-pop { from { opacity: 0; transform: scale(.82) } }

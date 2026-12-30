@@ -1,0 +1,144 @@
+/* A lesson can opt into the workshop composition on any page. */
+.md-kicker:has(.md-return) { display: flex; align-items: center; gap: .85em }
+.md-return { display: inline-flex; align-items: center; color: var(--strong); padding: .3em; margin: -.3em; border-radius: .24em }
+.md-return svg { width: 1em; height: 1em }
+.md-return:hover { color: var(--ink); background: var(--faint) }
+.md-stage[data-design=workshop] {
+  --tile-radius: .85em;
+  background-image: radial-gradient(ellipse at 91% -17%,color-mix(in srgb,var(--accent) 9%, transparent),transparent 52%);
+}
+.md-stage[data-design=workshop][data-theme=sunset-dark] {
+  --paper: #101011; --ink: #faf7f2; --panel: #1d1d20; --sub: #bfbdbb; --rule: #373638;
+  --strong: #ff9955; --accent: #ff8038; --accent-ink: #201108;
+}
+.md-stage[data-design=workshop] .md-sheet {
+  font-size: min(1.86cqw,3.31cqh);
+  padding: 5.6cqh 6.25cqw;
+}
+.md-stage[data-design=workshop] .md-content { gap: 1.72em; max-width: 54em }
+.md-stage[data-design=workshop] .md-heading { position: relative }
+.md-stage[data-design=workshop] .md-kicker {
+  font: 620 .78em/1.3 var(--sans); letter-spacing: .09em; margin-bottom: 1.12em;
+}
+.md-stage[data-design=workshop] .md-kicker:not(:has(.md-return))::before {
+  content: ''; width: 1.6em; border-top: .17em solid var(--accent); vertical-align: middle; display: inline-block; margin-right: .7em;
+}
+.md-stage[data-design=workshop] .md-folio { margin: 0; font: .76em/1.4 var(--mono) }
+.md-stage[data-design=workshop] .md-folio i { width: 2.25em; height: 1px; background: var(--sub) }
+.md-stage[data-design=workshop] .md-heading h1 { font-size: 2.32em; line-height: 1.23; font-weight: 750; letter-spacing: -.04em }
+.md-stage[data-design=workshop] .md-heading h1 .md-prose { font-size: inherit; line-height: inherit }
+.md-stage[data-design=workshop] .md-heading h1 strong { color: var(--strong); font-weight: 760 }
+.md-stage[data-design=workshop] .md-single > .md-node:not([data-block=hero]) { width: 100% }
+.md-stage[data-design=workshop] .md-body > .md-text:has(small:only-child) { grid-column: 1/-1 }
+.md-stage[data-design=workshop] .md-body > .md-text:has(small:only-child) .md-prose { font-size: .91em; color: var(--sub); line-height: 1.5 }
+.md-stage[data-design=workshop] small a { color: inherit; text-decoration-color: var(--strong); text-underline-offset: .26em }
+.md-stage[data-design=workshop] small a:hover { color: var(--strong) }
+.md-stage[data-design=workshop] .md-body > .md-node > .md-tile[data-tone=plain] { padding: .7em .35em; align-self: center }
+.md-stage[data-design=workshop] .md-tile[data-tone=plain] h2 { font-size: 1.65em; letter-spacing: -.03em }
+.md-stage[data-design=workshop] .md-tile[data-tone=plain] .md-prose { color: var(--sub) }
+.md-stage[data-design=workshop] .md-tile[data-tone=plain] strong { color: var(--ink) }
+.md-stage[data-design=workshop] .md-tile[data-tone=plain] .feature-label { color: var(--strong) }
+.md-stage[data-design=workshop] .terminal { border-color: var(--rule); box-shadow: 0 1em 2em #0001 }
+.md-stage[data-design=workshop] .terminal .stream { min-height: 11.2em }
+.md-stage[data-design=workshop] .source-line.quiet { opacity: .67 }
+.md-stage[data-design=workshop] .code-demo pre { flex: 1; align-content: center }
+.md-stage[data-design=workshop] .md-body:has(.writer) .feature-card { min-height: 8em; padding: 1.15em }
+.md-stage[data-design=workshop] .md-body:has(.writer) .feature-card h2 { font-size: 1.36em }
+.md-stage[data-design=workshop] .md-body:has(.writer) .feature-card .md-prose { font-size: .94em }
+.md-stage[data-design=workshop] .md-body > .md-node > .agenda { gap: .7em }
+.md-stage[data-design=workshop] .md-grid > .md-node > .agenda {
+  grid-template-columns: minmax(0,1fr); align-content: center;
+}
+.md-stage[data-design=workshop] .md-grid > .md-node > .agenda button { padding: .52em .25em }
+.md-stage[data-design=workshop] .md-grid > .md-node > .agenda span { font-size: 1.05em }
+.md-stage[data-design=workshop] .agenda h2 { font-size: 1.44em }
+.md-stage[data-design=workshop] .agenda nav { gap: .35em }
+.md-stage[data-design=workshop] .md-body > .md-node[data-block=photo] { align-items: center }
+.md-stage[data-design=workshop] .md-body > .md-node[data-block=photo] .zoom img { object-fit: contain; height: min(92cqw,54cqh) }
+.md-stage[data-design=workshop] .md-body > .md-node[data-block=photo] .zoom { background: #0b0a0a }
+.md-stage[data-design=workshop] .md-body > .md-node[data-block=photo] figcaption:not(:has(span:not(:empty))) { display: none }
+.md-stage[data-design=workshop] .md-grid .clock { padding: 1.25em; gap: .85em }
+.md-stage[data-design=workshop] .md-grid .clock footer { font-size: .84em; gap: .52em }
+.md-stage[data-design=workshop] .md-grid .log .w-code { min-height: 10.4em }
+.md-stage[data-design=workshop] .md-grid .seq .track button { height: 2.62em }
+.md-stage[data-design=workshop]:has(.md-single > [data-block=hero] > .product) { background: var(--paper) }
+.md-stage[data-design=workshop][data-theme=sunset-dark]:has(.md-single > [data-block=hero] > .product) {
+  background: #0b0b0c;
+}
+.md-stage[data-design=workshop][data-theme=sunset-dark] .product {
+  --paper: #0b0b0c; --ink: #fcf9f3; --sub: #d2ccc6; --accent: #ff8039; --strong: #ff853e; --accent-ink: #1c1108;
+  --object-aura: #60290977;
+}
+/* Full-bleed covers have a padded title on the left and a 2.4% inset on
+   the right. Centre scaling can use just under twice the right inset. */
+.md-stage[data-design=workshop] .md-content:has(.md-single > [data-block=hero] > .product) {
+  scale: min(var(--scale,1),1.045,var(--zoom-height,1));
+}
+.md-stage[data-design=workshop] .md-sheet.only-block:has(.md-single > [data-block=hero] > .product) {
+  padding: 0 2.4cqw 0 0; --tile-radius: 0; font-size: min(2cqw,3.55cqh);
+}
+/* Cinematic workshop covers leave the artwork on the right. On a vertical
+   screen the photograph moves above the title, keeping its subject in view. */
+.md-stage[data-design=workshop] .md-sheet.only-block:has(.md-single > [data-block=hero] > .cinema) {
+  padding: 0; text-align: left;
+}
+.md-stage[data-design=workshop] .md-content:has(.md-single > [data-block=hero] > .cinema) { max-width: none }
+.md-stage[data-design=workshop] .md-single .cinema {
+  --hero-focus: 71%;
+  --accent: #ff883e;
+  --strong: #ffa766;
+}
+.md-stage[data-design=workshop] .md-single .cinema .hero-body h2 {
+  font-size: min(8.2cqw,15.2cqh); letter-spacing: -.055em; line-height: 1.19;
+}
+.md-stage[data-design=workshop] .md-single .cinema .hero-body .md-text {
+  font-size: 1em; color: #f4ede4; text-wrap: balance;
+}
+.md-stage[data-design=workshop] .md-single .cinema .hero-body footer {
+  margin: .7em 0 auto; border: none; padding: 0; justify-content: flex-end; flex-direction: row-reverse;
+  gap: 1.25em;
+}
+.md-stage[data-design=workshop] .md-single .cinema .hero-body footer button {
+  background: linear-gradient(160deg,#ffc38b42,#ff82361c),#3218044a;
+  border-color: #ffc78f8c; color: #ffe5c8;
+}
+.md-stage[data-design=workshop] .md-single .cinema .hero-body footer button:hover { background-color: #a1470e9c }
+@container stage (aspect-ratio < 5/4) {
+  .md-stage[data-design=workshop] .md-single .cinema { --hero-focus: 88%; background: #0a0b0e }
+  .md-stage[data-design=workshop] .md-single .cinema > img {
+    height: 63%; mask-image: linear-gradient(black 66%, transparent);
+  }
+  .md-stage[data-design=workshop] .md-single .cinema .hero-body h2 { font-size: min(13cqw,9.5cqh) }
+  .md-stage[data-design=workshop] .md-single .cinema .hero-body footer { margin-bottom: 0 }
+  .md-stage[data-design=workshop] .md-single .cinema .hero-body .md-text { max-width: 23em }
+}
+/* On short, wide displays leave room for the controls without shrinking
+   the example text to accommodate large desktop vertical whitespace. */
+@container stage (aspect-ratio > 19/10) {
+  .md-stage[data-design=workshop] .md-content { max-width: 60em; gap: 1.03em }
+  .md-stage[data-design=workshop] .md-kicker { margin-bottom: .72em }
+  .md-stage[data-design=workshop] .md-heading h1 { font-size: 2.12em }
+  .md-stage[data-design=workshop] .md-body { row-gap: .72em }
+  .md-stage[data-design=workshop] .terminal .stream { padding-block: .72em; min-height: 9em; line-height: 1.55 }
+  .md-stage[data-design=workshop] .terminal .stream pre { margin-bottom: .45em }
+  .md-stage[data-design=workshop] .terminal :is(header,footer) { padding-block: .45em }
+  .md-stage[data-design=workshop] .code-tabs .w-code { min-height: 8.4em }
+  .md-stage[data-design=workshop] .md-node[data-block=sequence] > .md-tile { padding-block: 1em }
+  .md-stage[data-design=workshop] .seq .track button { height: 2.55em }
+}
+@container stage (aspect-ratio < 5/4) {
+  .md-stage[data-design=workshop] .md-sheet { font-size: 3.7cqw; padding: 5cqh 5cqw }
+  .md-stage[data-design=workshop] .md-heading h1 { font-size: 2em }
+  .md-stage[data-design=workshop] .md-sheet.only-block:has(.md-single > [data-block=hero] > .product) {
+    font-size: min(3.6cqw,1.9cqh);
+  }
+  .md-stage[data-design=workshop] .md-heading h1 strong { white-space: nowrap }
+  .md-stage[data-design=workshop] .md-heading h1 .md-prose { text-wrap: balance }
+  .md-stage[data-design=workshop] .code-demo { font-size: .9em }
+  .md-stage[data-design=workshop] .md-body > .md-node[data-block=photo] .zoom img { height: min(39cqw,33cqh) }
+}
+@container stage (aspect-ratio < 1/1) {
+  .md-stage[data-design=workshop] .md-sheet.only-block:has(.md-single > [data-block=hero] > .product) {
+    padding: 0;
+  }
+}

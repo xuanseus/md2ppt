@@ -1,0 +1,66 @@
+/* Glass is reserved for the navigation and transient control layer. */
+
+.liquid-glass {
+  display: flex; align-items: center;
+  position: relative; isolation: isolate; border-radius: 999px;
+  box-shadow: 0 1px 2px #0002, 0 7px 24px -8px var(--glass-shadow), 0 0 0 .5px var(--glass-outline,#0002);
+}
+.glass-map { position: absolute; overflow: hidden; pointer-events: none }
+.liquid-glass::before, .liquid-glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+}
+.liquid-glass::before {
+  z-index: -2; background-color: var(--glass-solid);
+  background-image:
+    radial-gradient(ellipse 130px 65px at var(--shine-x,23%) var(--shine-y,-5px),#fff2, transparent 98%),
+    linear-gradient(175deg,#ffffff13,transparent 46%,#14152007 68%,#ffffff0b);
+  box-shadow: inset 0 2px 3px -1px #fff5, inset 0 -2px 3px -2px #fff6,
+    inset 3px 0 4px -3px #fff5, inset -3px 0 4px -3px #fff5, inset 0 0 14px 1px var(--glass-fill);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass::before {
+    background-color: rgb(var(--glass-color) / var(--glass-tint));
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(175%) blur(11px) var(--lens,);
+  }
+}
+.liquid-glass::after {
+  z-index: 2; padding: 1px;
+  background:
+    radial-gradient(110px 44px at var(--shine-x,25%) var(--shine-y,0px),#fff9,transparent),
+    linear-gradient(145deg,var(--glass-edge),#fff2 33%,#fff1 52%,var(--glass-edge));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.glass-bubble {
+  /* Clip the moving highlight, leaving button focus rings and menus free. */
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; overflow: hidden; opacity: 0; transition: opacity .14s;
+}
+.glass-bubble::before {
+  content: ""; position: absolute; top: 0; left: 0;
+  translate: var(--hover-x,0) var(--hover-y,0); width: var(--hover-w,0); height: var(--hover-h,0);
+  background: linear-gradient(#ffffff18,#ffffff02 55%),var(--glass-active);
+  border-radius: var(--bubble-radius,999px); box-shadow: inset 0 1px 1.5px #fffa, inset 0 -1px 1.5px #ffffff5c, 0 3px 6px #0001;
+  transition: translate .28s cubic-bezier(.25,1.14,.3,1), width .26s cubic-bezier(.2,1.13,.29,1), height .26s;
+}
+@media (hover:hover) {
+  .liquid-glass:has(button:enabled:hover) > .glass-bubble { opacity: .85 }
+}
+[data-opaque] .liquid-glass::before {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--glass-solid); box-shadow: none;
+}
+[data-opaque] .liquid-glass::after { background: var(--glass-edge) }
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  .liquid-glass::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--glass-solid); box-shadow: none }
+  .liquid-glass::after { background: var(--glass-edge) }
+}
+@media (forced-colors:active) {
+  .liquid-glass { background: Canvas; color: CanvasText; border: 1px solid CanvasText }
+}
+
+[data-still] .glass-bubble, [data-still] .glass-bubble::before { transition: none }
+@media (prefers-reduced-motion: reduce) {
+  .glass-bubble, .glass-bubble::before { transition: none }
+}

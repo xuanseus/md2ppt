@@ -1,0 +1,93 @@
+/* Chrome and slide content have independent palettes. */
+[data-skin] {
+  --ui-scheme: light;
+  color-scheme: var(--ui-scheme);
+  --fg: #202126;
+  --secondary: #474952;
+  --muted: #626571;
+  --line: #2422331a;
+  --border: #24223323;
+  --panel-solid: #fafafb;
+  --surface: #f0f1f4;
+  --raised: #fff;
+  --control: #2a28440e;
+  --hover: #302f490e;
+  --brand: #ed571f;
+  --brand-text: #b13909;
+  --warm: #ffe6d7;
+  --danger: #983009;
+  --focus: #1960cd;
+  --shadow: 0 2px 5px -2px #241b4120, 0 8px 28px -9px #38334d12;
+  --scroll: #27283338;
+  --field-fill: #ffffffcf;
+  --glass-color: 253 253 255;
+  --glass-tint: .52;
+  --glass-solid: #f8f8fa;
+  --glass-edge: #fff;
+  --glass-fill: #ffffff42;
+  --glass-active: #ffffffa8;
+  --glass-outline: #29224222;
+  --glass-shadow: #46354426;
+  --chrome: rgb(255 255 255 / .65);
+  --chrome-edge: #ffffffed;
+  --sheet: rgb(251 251 253 / .84);
+  --scrim-filter: blur(6px);
+  --hint-filter: blur(18px);
+  --hint-background: #1c1e24eb;
+  --scrim: rgb(19 20 30 / .27);
+}
+[data-skin=dark] {
+  --ui-scheme: dark;
+  --fg: #f6f6fa;
+  --secondary: #e1e1e9;
+  --muted: #b0b1bf;
+  --line: #f1f2ff19;
+  --border: #edefff2b;
+  --panel-solid: #212229;
+  --surface: #18191e;
+  --raised: #393a42;
+  --control: #e6e6ff14;
+  --hover: #f1f2ff14;
+  --brand: #ff8858;
+  --brand-text: #ff9c6d;
+  --warm: #513328;
+  --danger: #ffb892;
+  --focus: #88bbff;
+  --shadow: 0 3px 9px #0002, 0 10px 28px -10px #0003;
+  --scroll: #dedfff46;
+  --field-fill: #ffffff0c;
+  --glass-color: 47 47 52;
+  --glass-tint: .6;
+  --glass-solid: #28292e;
+  --glass-edge: #ffffff63;
+  --glass-fill: #ffffff0c;
+  --glass-active: #ffffff24;
+  --glass-outline: #0005;
+  --glass-shadow: #0006;
+  --chrome: rgb(39 40 47 / .8);
+  --chrome-edge: #ffffff26;
+  --sheet: rgb(36 37 44 / .86);
+  --scrim: rgb(0 0 6 / .46);
+}
+[data-skin] :focus-visible { outline-color: var(--focus) }
+[data-skin][data-opaque] { --scrim-filter: none; --hint-filter: none; --hint-background: #1c1e24 }
+[data-skin] .frosted {
+  background: var(--panel-solid); border: 1px solid var(--chrome-edge);
+  box-shadow: inset 0 1px #ffffff10, 0 0 0 .5px var(--line), var(--shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-skin]:not([data-opaque]) .frosted {
+    background: var(--material, var(--sheet));
+    -webkit-backdrop-filter: blur(28px) saturate(155%);
+    backdrop-filter: blur(28px) saturate(155%);
+  }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  [data-skin]:not([data-opaque]) .frosted {
+    background: var(--panel-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  [data-skin] { --scrim-filter: none; --hint-filter: none; --hint-background: #1c1e24 }
+}
+@media (prefers-contrast:more), (forced-colors:active) {
+  [data-skin] { --muted: var(--fg); --secondary: var(--fg); --line: currentColor; --border: currentColor }
+}

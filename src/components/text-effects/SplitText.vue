@@ -18,7 +18,7 @@ export interface SplitTextProps {
   delay?: number;
   duration?: number;
   ease?: string | ((t: number) => number);
-  splitType?: 'chars' | 'words' | 'lines';
+  splitType?: 'chars' | 'words' | 'lines' | 'none' | '';
   from?: gsap.TweenVars;
   to?: gsap.TweenVars;
   threshold?: number;

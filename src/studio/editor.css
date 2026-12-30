@@ -1,0 +1,74 @@
+.source-card {
+  margin-top: clamp(18px,2.7vh,28px); background: var(--panel-solid); border: 1px solid var(--chrome-edge);
+  border-radius: 19px; box-shadow: 0 0 0 .5px var(--line),var(--shadow); overflow: hidden;
+}
+.cue-bar + .source-card { margin-top: 13px }
+.source-card > header, .source-card h2 { display: flex; align-items: center; gap: 9px }
+.source-card > header { justify-content: space-between; padding: 11px 16px 11px 19px; border-bottom: 1px solid var(--line) }
+.source-card h2 { font-size: 14px; font-weight: 650; letter-spacing: -.01em }
+.source-card h2 small { font-size: 11px; font-weight: 500; color: var(--brand-text) }
+.source-card .actions .icon-btn:disabled { opacity: .35; background: none }
+.source-card h2 svg.lucide { width: 19px; height: 19px; stroke-width: 2; color: var(--muted) }
+.source-card .actions { display: flex; align-items: center; gap: 5px }
+.source-card .insert-btn { color: var(--brand-text); font-weight: 570 }
+.source-card .copy-btn { display:inline-flex; align-items:center; justify-content:center; background:var(--control); font-size:13px; height:32px; gap:7px; padding-inline:12px; border-radius:999px; font-weight:550; white-space:nowrap }
+.copy-btn svg.lucide { width: 14px; height: 14px }
+.diagnostics { display: flex; align-items: start; gap: 8px; padding: 8px 17px; font-size: 12px; color: var(--danger); background: var(--warm); line-height: 1.6 }
+.diagnostics svg { margin-top: 1px }
+.editor-wrap {
+  display: flex; height: clamp(210px,28vh,400px); padding-block: 13px 10px;
+  color: var(--secondary); font: 13px/1.85 var(--mono);
+  font-variant-ligatures: none; tab-size: 2; white-space: pre;
+}
+.editor-wrap:focus-within { box-shadow: inset 0 0 0 2px #ffa88242; border-radius: 0 0 18px 18px }
+.gutter { text-align: end; width: 52px; padding-right: 17px; color: var(--muted); overflow: hidden; user-select: none }
+.editor-code { flex: 1; position: relative; min-width: 0; overflow: hidden }
+.editor-code textarea, .editor-code pre {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 0 14px 0 0; border: 0;
+  font: inherit; font-variant-ligatures: none; tab-size: inherit; white-space: pre;
+}
+.editor-code pre { width: max-content; min-width: 100%; pointer-events: none }
+.editor-code textarea {
+  display: block; width: 100%; height: 100%; border: none; appearance: none; background: transparent;
+  color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--fg); outline: none; resize: none; overflow: auto;
+}
+.editor-code textarea::selection { background: #ff845138; color: transparent }
+.code-row { display: block; height: 1.85em }
+.gutter .selected-line { color: var(--brand-text); font-weight: 700 }
+.code-row.selected-line { background: var(--warm); border-radius: 4px }
+.editor-code .directive { color: #bd4116 }
+.editor-code .key { color: #7e41b5 }
+.editor-code .value { color: #215eac }
+@media (forced-colors:active) {
+  .editor-code pre { display: none }
+  .editor-code textarea { color: CanvasText; -webkit-text-fill-color: CanvasText }
+}
+.source-card { container-type: inline-size }
+@container (width < 590px) {
+  .insert-btn span { display: none }
+  .insert-btn { width: 27px; padding: 0 }
+  .editor-wrap { font-size: 12px }
+  .gutter { width: 35px; padding-right: 10px }
+  .source-card > header { padding: 9px 12px }
+  .source-card h2 { font-size: 13px }
+  .source-card .actions { gap: 4px }
+  .source-card h2 small { display: none }
+}
+@container (width < 426px) {
+  .source-card .copy-btn { min-width: 35px; padding: 0 }
+  .source-card .actions { gap: 1px }
+  .source-card h2 svg.lucide,.source-card .copy-btn span { position:absolute; clip-path:inset(50%); width:1px; height:1px }
+}
+
+[data-skin=dark] .editor-code .directive { color: #ffa875 }
+[data-skin=dark] .editor-code .key { color: #d4afff }
+[data-skin=dark] .editor-code .value { color: #9fcaff }
+.copy-btn:hover,.insert-btn:hover { background: var(--warm); color: var(--brand-text) }
+@media (max-width:780px) {
+  .source-card .copy-btn { height: 44px; min-width: 44px }
+  .editor-code textarea { scroll-padding-bottom: 16px }
+}
+@container (width < 336px) {
+  .source-card > header { padding: 8px }
+  .source-card .actions :is(.icon-btn,.text-action,.copy-btn) { width: 34px; min-width: 34px; flex: none }
+}

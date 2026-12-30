@@ -1,6 +1,8 @@
 import { createApp } from 'vue'
-import './style.css'
-import 'animal-island-vue/style'
+import './bootstrap'
 import App from './App.vue'
+import { bakedAssets, shellGzip } from 'virtual:offline'
+import { configureExport } from './studio/export'
 
+configureExport(shellGzip,bakedAssets)
 createApp(App).mount('#app')

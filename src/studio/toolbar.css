@@ -1,0 +1,151 @@
+/* The toolbar and the resource selector share the same control geometry. */
+.studio-bar {
+  height: var(--bar-h); position: relative; z-index: 3; display: flex;
+  padding-inline: max(var(--edge),env(safe-area-inset-left)) max(var(--edge),env(safe-area-inset-right));
+  align-items: center; gap: var(--gap);
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+  padding-left: 9px; min-height: 42px; flex: 0 0 var(--left-w);
+  color: var(--fg); font-size: 21px; font-weight: 780; letter-spacing: -.055em;
+}
+.logo svg { width: 35px; height: auto; filter: drop-shadow(0 2px 2px #dc480d21) }
+.resource-tabs {
+  --rim: 4px;
+  --cell: calc((100% - 2 * var(--rim)) / var(--tab-count));
+  display: grid; grid-template-columns: repeat(var(--tab-count),1fr); padding: var(--rim);
+  width: clamp(365px,29.5vw,444px); flex: none;
+}
+.resource-tabs button,
+.file-actions button, .preview-actions button, .play-group button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 36px; min-width: 36px; padding-inline: 11px;
+  white-space: nowrap; font-size: 13px; font-weight: 550; border-radius: 999px;
+  color: var(--secondary); transition: scale .19s cubic-bezier(.2,.82,.25,1.3), color .18s, background-color .18s;
+}
+.resource-tabs button { font-size: 14px; position: relative; padding: 0 }
+.tab-selection {
+  position: absolute; inset: var(--rim) auto var(--rim) var(--rim);
+  width: var(--cell); translate: calc(100% * var(--tab-index)) 0;
+  background: var(--raised); border-radius: 999px;
+  box-shadow: 0 1px 2px #26222f12,0 3px 10px #352c3910,inset 0 1px #fff6,inset 0 0 0 1px #fff2;
+  transition: translate .38s cubic-bezier(.21,1.06,.34,1.03); pointer-events: none;
+}
+.resource-tabs button[aria-pressed=true] { color: var(--brand-text); font-weight: 670 }
+.resource-tabs button[aria-pressed=true] svg { stroke-width: 2.15 }
+.resource-tabs button[aria-pressed=false]:hover { background: var(--hover); color: var(--fg) }
+:is(.studio-bar,.preview-actions,.source-card) button:active:enabled { scale: .96 }
+.bar-actions { display: flex; align-items: center; margin-left: auto; gap: 12px }
+.file-actions, .preview-actions { flex: none; gap: 2px; padding: 4px }
+.file-actions .appearance-btn,.file-actions .guide-btn { width: 36px; padding: 0 }
+.file-actions .guide-btn span { display: none }
+.tool-divider { height: 17px; width: 1px; background: var(--border); margin-inline: 4px }
+.file-actions .draft-btn[aria-pressed=true] { color: var(--brand-text); background: var(--warm) }
+.file-actions button:hover:enabled,.preview-actions button:hover:enabled { color: var(--fg) }
+.file-actions button:disabled,.preview-actions button:disabled { opacity: .45 }
+.play-group {
+  display: flex; align-items: center; height: 42px; border-radius: 999px;
+  background: linear-gradient(174deg,#d14712,#c23c05 85%); color: white;
+  box-shadow: inset 0 1px 1px #fff8, inset 0 -1px 2px #87250957,0 0 0 .5px #ab350947,0 4px 10px -3px #c43d123d;
+}
+.play-group button { height: 100%; color: inherit; font-weight: 640; font-size: 14px; gap: 0 }
+.play-group button:first-child { padding-inline: 17px 10px; border-radius: 999px 0 0 999px }
+.play-group button:first-child svg { margin-right: 7px; width: 15px }
+.play-group button:last-child { padding: 0; width: 37px; border-radius: 0 999px 999px 0; position: relative }
+.play-group button:last-child::before { content:''; width: 1px; height: 17px; background: #fff6; position: absolute; left: 0 }
+.play-group button:hover:enabled { background: #74200026 }
+.play-group button:disabled { opacity: .55 }
+.play-group button:focus-visible { outline: 2px solid white; outline-offset: -4px }
+.export-notice {
+  position: fixed; z-index: 10; top: calc(var(--bar-h) + 2px); right: var(--edge);
+  display: flex; align-items: center; gap: 10px; max-width: min(94vw,430px);
+  color: var(--raised); background: var(--fg); line-height: 1.55; font-size: 13px;
+  border-radius: 17px; padding: 10px 14px; box-shadow: var(--shadow); overflow-wrap: anywhere;
+}
+.export-notice button { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0 }
+.export-spinner { animation: export-spin .9s infinite linear }
+@keyframes export-spin { to { transform: rotate(360deg) } }
+.play-menu,.appearance-panel {
+  position: fixed; margin: 0; inset: calc(var(--bar-h) - 6px) var(--edge) auto auto;
+  color: var(--fg); width: min(296px,calc(100vw - 24px)); padding: 7px; border-radius: 23px;
+  max-height: calc(100dvh - var(--bar-h) - max(14px,env(safe-area-inset-bottom))); overflow: auto;
+  scrollbar-width: thin; overscroll-behavior: contain;
+}
+:is(.play-menu,.appearance-panel):popover-open { animation: appear-up .17s ease-out }
+.play-menu button { padding: 11px 12px; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border-radius: 15px }
+.play-menu button:focus-visible { outline-offset: -2px }
+.play-menu button:hover { background: var(--hover) }
+.play-menu svg { color: var(--secondary) }
+.play-menu button span { min-width: 0 }
+.play-menu b { font-weight: 610; font-size: 14px }
+.play-menu small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere }
+.appearance-panel {
+  --menu-width: min(276px,calc(100vw - 24px));
+  inset: var(--anchor-y) auto auto clamp(12px,calc(var(--anchor-x) - var(--menu-width)/2),calc(100vw - var(--menu-width) - 12px));
+  padding: 16px; width: var(--menu-width); border-radius: 22px;
+}
+.appearance-panel h2 { font-size: 15px; font-weight: 660 }
+.look-options { margin: 12px 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 5px }
+.look-options button {
+  display: grid; justify-items: center; gap: 7px; background: var(--control); border-radius: 12px;
+  font-size: 12px; color: var(--secondary); padding: 11px 0; font-weight: 550;
+}
+.look-options button:hover { background: var(--hover) }
+.look-options [aria-pressed=true] { background: var(--warm); color: var(--brand-text); box-shadow: inset 0 0 0 1.5px var(--brand) }
+.appearance-panel p { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.5 }
+@media (max-width:1210px) {
+  .logo { flex-basis: auto; margin-right: auto }
+  .file-actions .draft-btn { padding-inline: 0 }
+  .draft-btn span { display: none }
+}
+@media (max-width:1090px) {
+  .resource-tabs { width: 326px }
+  .resource-tabs button { font-size: 13px; gap: 5px }
+  .open-btn span, .export-btn span, .play-group button span { display: none }
+  .file-actions :is(.open-btn,.export-btn) { padding-inline: 0 }
+  .bar-actions { gap: 9px }
+}
+@media (min-width:781px) and (max-width:885px) {
+  .resource-tabs { width: 271px }
+  .resource-tabs button svg.lucide { display: none }
+  .logo { font-size: 18px; gap: 6px }
+  .logo svg { width: 30px }
+  .file-actions, .preview-actions { gap: 0 }
+}
+@media (max-width:780px) {
+  .studio-bar { gap: 4px }
+  .logo { font-size: 19px; padding-left: 2px; gap: 7px }
+  .logo svg { width: 31px }
+  .resource-tabs {
+    z-index: 5; position: fixed; inset: auto 0 max(12px,env(safe-area-inset-bottom)); margin: 0 auto;
+    width: min(428px,calc(100% - 2 * var(--edge))); --rim: 5px; --glass-tint: .82;
+  }
+  .resource-tabs button { min-height: 48px; flex-direction: column; font-size: 12px; gap: 3px; line-height: 1.2 }
+  .resource-tabs button svg.lucide { width: 19px; height: 19px }
+  .file-actions button { min-width: 40px; min-height: 40px }
+  .file-actions .guide-btn, .tool-divider { display: none }
+  .play-group { height: 44px }
+  .play-group button:last-child { width: 40px }
+  .play-group button:first-child { padding-inline: 14px 8px }
+}
+@media (max-width:565px) {
+  .file-actions .draft-btn { display: none }
+  .file-actions { gap: 0; padding: 2px }
+  .bar-actions { gap: 7px }
+  .play-group button { font-size: 13px }
+  .play-group button:first-child { padding-inline: 10px 7px }
+  .play-group button:first-child svg { width: 13px; margin-right: 4px }
+}
+@media (min-width:390px) and (max-width:780px) {
+  .file-actions button { min-width: 44px; min-height: 44px }
+  .play-group button:last-child { width: 44px }
+}
+@media (max-width:370px) {
+  .logo { font-size: 16px; gap: 5px }
+  .logo svg { width: 25px }
+  .bar-actions { gap: 5px }
+  .file-actions button { min-width: 36px; min-height: 38px }
+  .play-group { height: 40px }
+  .play-group button:first-child svg { display: none }
+  .play-group button:last-child { width: 34px }
+}

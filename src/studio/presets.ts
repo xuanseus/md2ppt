@@ -1,0 +1,55 @@
+import {
+  LayoutDashboard, Columns3, SquareMousePointer, Hash, CircleGauge, ChartNoAxesCombined,
+  SlidersHorizontal, Workflow, ListOrdered, PanelsTopLeft, ListCollapse, MessageCircleQuestionMark,
+  GalleryHorizontalEnd, CodeXml, SquareTerminal, Blocks, Clapperboard, Palette, LayoutTemplate,
+  CalendarRange, GitCompareArrows, Lightbulb, Quote, ChartPie, Radar, Funnel, Table2, Images,
+  ScanLine, SquareSplitHorizontal, ListChecks, Timer, Diff, FolderTree,
+  Presentation, Bookmark, ListStart, ListTree, Contact, UsersRound, MousePointerClick,
+  QrCode, Columns2, Layers, GalleryHorizontal, Smartphone, TextCursor, BookA,
+  List, BrainCircuit, ScanText, Grid2X2, Axis3d, Blend, Pyramid,
+  ChartGantt, FishSymbol, RefreshCw, Network, ChartScatter, Grid3X3, ChartNoAxesColumn,
+  ChartCandlestick, ChartColumnStacked, ChartLine, Gauge, Target, Image, ZoomIn,
+  GalleryThumbnails, BookImage, Copy, Vote, ListTodo, TextCursorInput, Cable,
+  Dices, PenTool, Files, Globe, ArrowRightLeft, Database, Braces,
+  Layers2, GitGraph, Logs, Kanban, Tags, Users, MessageSquareQuote,
+  TrendingUp, Wallet, CalendarDays, History, Calculator, Tally5, ChartSpline,
+  Binary, ToggleLeft, WholeWord, Dice6,
+} from '@lucide/vue'
+import type { Component } from 'vue'
+export { layouts } from './layouts'
+
+export const icons: Record<string, Component> = {
+  bento: LayoutDashboard, grid: Columns3, card: SquareMousePointer, metric: Hash, progress: CircleGauge,
+  chart: ChartNoAxesCombined, slider: SlidersHorizontal, flow: Workflow, steps: ListOrdered, tabs: PanelsTopLeft,
+  accordion: ListCollapse, quiz: MessageCircleQuestionMark, reveal: GalleryHorizontalEnd,
+  'code-focus': CodeXml, terminal: SquareTerminal,
+  timeline: CalendarRange, compare: GitCompareArrows, callout: Lightbulb, quote: Quote,
+  donut: ChartPie, radar: Radar, funnel: Funnel, table: Table2, gallery: Images,
+  hotspot: ScanLine, 'image-compare': SquareSplitHorizontal, checklist: ListChecks,
+  countdown: Timer, diff: Diff, 'file-tree': FolderTree,
+  hero: Presentation, chapter: Bookmark, agenda: ListStart, outline: ListTree,
+  profile: Contact, credits: UsersRound, cta: MousePointerClick, qrcode: QrCode,
+  split: Columns2, stack: Layers, expander: GalleryHorizontal, browser: PanelsTopLeft,
+  phone: Smartphone, typewriter: TextCursor, definition: BookA, bullets: List,
+  mindmap: BrainCircuit, spotlight: ScanText, swot: Grid2X2, quadrant: Axis3d,
+  venn: Blend, pyramid: Pyramid, gantt: ChartGantt, fishbone: FishSymbol,
+  cycle: RefreshCw, org: Network, scatter: ChartScatter, heatmap: Grid3X3,
+  waterfall: ChartNoAxesColumn, boxplot: ChartCandlestick, treemap: ChartColumnStacked, slope: ChartLine,
+  gauge: Gauge, target: Target, photo: Image, magnifier: ZoomIn,
+  panorama: GalleryThumbnails, story: BookImage, flashcards: Copy, poll: Vote,
+  'multi-quiz': ListTodo, fill: TextCursorInput, matching: Cable, reorder: ListOrdered,
+  wheel: Dices, whiteboard: PenTool, 'code-tabs': Files, request: Globe,
+  sequence: ArrowRightLeft, schema: Database, 'json-viewer': Braces, 'call-stack': Layers2,
+  'git-graph': GitGraph, logs: Logs, kanban: Kanban, pricing: Tags,
+  team: Users, reviews: MessageSquareQuote, kpi: TrendingUp, budget: Wallet,
+  calendar: CalendarDays, changelog: History, calculator: Calculator, counter: Tally5,
+  'function-plot': ChartSpline, fraction: ChartPie, binary: Binary, logic: ToggleLeft,
+  'place-value': WholeWord, probability: Dice6,
+}
+export const sections = {
+  components: { label: '组件库', icon: Blocks },
+  animations: { label: '动画库', icon: Clapperboard },
+  themes: { label: '主题库', icon: Palette },
+  layouts: { label: '布局库', icon: LayoutTemplate },
+}
+export type Section = keyof typeof sections

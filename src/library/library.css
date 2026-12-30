@@ -1,0 +1,239 @@
+/* Multi-document editor. Keep controls outside the slide theme. */
+.studio.vault {
+  --nav-w:clamp(224px,18vw,290px);
+  --index-w:clamp(223px,18.4vw,310px);
+  --sheet-bg:light-dark(#fff,#202126);
+  --soft:color-mix(in srgb,var(--panel-solid) 67%,transparent);
+  --rule:color-mix(in srgb,var(--border) 80%,transparent);
+  display:flex; isolation:isolate; overflow:hidden; line-height:1.4;
+}
+.v-main,.v-files,.v-inspect { min-height:0; display:flex; flex-direction:column; min-width:0 }
+.v-files,.v-inspect { background:var(--soft); color:var(--secondary); flex:none }
+.v-files { width:var(--nav-w); border-right:1px solid var(--rule); padding:0 12px max(env(safe-area-inset-bottom),9px) }
+.v-inspect { width:var(--index-w); border-left:1px solid var(--rule) }
+.v-main { flex:1; background:var(--sheet-bg); position:relative; container-type:inline-size }
+.vault :is(.v-icon,.v-btn,.v-primary,.v-segment button,.v-files-switch button,.v-modal .v-results button,
+  .v-menu button,.v-inspect button,.v-files button,.v-tabs button,.v-status button,.v-keymap button) {
+  display:inline-flex; align-items:center; gap:7px; min-width:0; font-size:13px; border-radius:9px; line-height:1.35;
+  transition:background-color .16s,color .16s,box-shadow .16s,scale .16s; white-space:nowrap;
+}
+.vault :is(.v-icon,.v-btn,.v-primary,.v-segment button,.v-files-switch button,.v-modal .v-results button,
+  .v-menu button,.v-inspect button,.v-files button,.v-tabs button,.v-status button,.v-keymap button):disabled { opacity:.42 }
+.vault :is(.v-icon,.v-btn,.v-menu button,.v-inspect button,.v-files button,.v-tabs button,.v-keymap button):enabled:hover {
+  background:var(--hover); color:var(--fg)
+}
+.vault .v-icon { justify-content:center; height:32px; width:32px; color:var(--muted); flex:none }
+.vault .v-icon:enabled:active,.vault .v-btn:enabled:active,.v-primary:active { scale:.95 }
+.vault .v-btn { height:32px; color:var(--secondary); padding:0 10px; justify-content:center; font-weight:540 }
+.vault .v-primary { height:35px; padding:0 15px; color:white; font-weight:620; justify-content:center; background:linear-gradient(#fb692e,#e84c12); box-shadow:inset 0 1px 1px #ffffff54,0 2px 5px #b63e1426 }
+.vault .v-primary svg { width:14px }
+.vault .v-primary:hover { background:#e4480d; color:#fff; box-shadow:0 3px 10px #e4480d42 }
+.vault .v-highlight { color:var(--brand-text) }
+.vault :is(.v-tree,.v-scroll-tabs,.v-article,.v-write textarea,.v-outline,.v-links,.v-results,.v-keymap,.v-menu,.v-format) {
+  scrollbar-width:thin; scrollbar-color:var(--scroll) transparent; overscroll-behavior:contain
+}
+.v-star[aria-pressed=true] svg { color:#dd8914; fill:#ffb438 }
+.v-dirty { height:6px; width:6px; border-radius:50%; background:var(--brand); flex:none }
+.v-quiet { font-size:13px; line-height:1.8; color:var(--muted); padding:8px; margin:0; overflow-wrap:anywhere }
+.v-brand,.v-files footer,.v-list-head,.v-files-switch,.v-studio-link,.v-files .v-file,.v-segment,.v-tabs,
+.v-scroll-tabs,.v-scroll-tabs>div,.v-toolbar,.v-edit-bar,.v-format,.v-crumb,.v-status,.v-inspect-tabs,.v-pager,
+.v-find,.v-alert,.v-input,.v-modal header,.v-modal footer { display:flex; align-items:center }
+.v-brand { height:63px; flex:none; padding:0 0 0 5px; gap:3px }
+.v-brand>svg { color:var(--brand); width:22px; height:22px; stroke-width:2.2; margin-right:4px }
+.v-brand h1 { flex:1; color:var(--fg); margin:0; font-size:17px; font-weight:730; white-space:nowrap; letter-spacing:-.4px }
+.v-brand .v-icon { width:28px; height:28px; color:var(--secondary) }
+.v-brand .v-add { background:var(--glass-active); border:1px solid var(--line); color:var(--brand-text) }
+.v-files .v-search { justify-content:flex-start; height:36px; padding:0 10px; background:var(--field-fill); color:var(--muted); border:1px solid var(--line); flex:none; box-shadow:0 1px 3px #22233305 }
+.v-files .v-search svg { width:15px }
+.v-search kbd,.v-keymap kbd,.v-menu kbd { font:500 11px var(--sans); color:var(--muted); margin-left:auto }
+.v-segment,.v-files-switch { border-radius:11px; background:var(--control); padding:3px; flex:none; gap:1px }
+.v-files-switch { margin:14px 0 4px }
+.v-segment button,.v-files-switch button { justify-content:center; padding:0 10px; height:28px; color:var(--muted); font-weight:530 }
+.v-files .v-files-switch button { padding:0 5px; gap:4px; flex:1; font-size:12px; height:27px; border-radius:8px }
+.v-files-switch button svg,.v-segment button svg { width:15px; height:15px }
+.vault .v-files-switch button[aria-pressed=true],.vault .v-segment button[aria-pressed=true] {
+  background:var(--raised); color:var(--fg); box-shadow:0 1px 3px #090b2016,0 0 0 .5px var(--line)
+}
+.v-list-head { height:41px; flex:none; gap:7px; padding-left:7px; color:var(--muted) }
+.v-list-head button:first-child { display:block; font-size:12px; font-weight:620; text-overflow:ellipsis; overflow:hidden }
+.v-list-head .v-icon { margin-left:auto; height:26px; width:26px }
+.v-list-head .v-icon svg { width:13px }
+.v-list-head small,.v-inspect h3 small,.v-files footer small { font-size:11px; font-weight:540; color:var(--muted); font-variant-numeric:tabular-nums }
+.v-tree { flex:1; min-height:0; overflow:auto; margin-inline:-4px; padding:0 3px 10px }
+.v-file { padding-left:min(calc(var(--depth)*12px),35%); border-radius:9px; margin:2px 0 }
+.v-file>button:first-child { flex:1; padding:9px 0 9px 9px; min-height:38px; text-align:left; gap:9px }
+.v-file span,.v-crumb>span,.v-scroll-tabs span,.v-outline span,.v-results span { min-width:0; overflow:hidden; text-overflow:ellipsis; display:block }
+.v-file span small,.v-results small { color:var(--muted); display:block; overflow:hidden; text-overflow:ellipsis; margin-top:4px; font-size:11px }
+.v-file svg { width:16px; color:var(--muted) }
+.v-file [aria-expanded] svg:first-child { width:13px; margin-right:-6px; transition:rotate .2s }
+.v-file [aria-expanded=true] svg:first-child { rotate:90deg }
+.v-file .v-star { width:25px; height:26px; margin-right:3px; opacity:0 }
+.v-file .v-star svg { width:14px }
+.v-file:hover .v-star,.v-file:focus-within .v-star,.v-file .v-star[aria-pressed=true] { opacity:1 }
+.v-file:hover { background:var(--hover) }
+.v-file.v-current,.v-inspect .v-outline button[aria-current=location] { background:var(--warm); color:var(--brand-text); font-weight:590 }
+.v-file.v-current>button:first-child svg,.v-file .v-folder-selected { color:var(--brand-text) }
+.vault .v-file button:first-child:enabled:hover { background:transparent; color:inherit }
+.v-files footer { height:50px; border-bottom:1px solid var(--line); gap:3px; flex:none }
+.v-files footer button:first-child { flex:1; padding:8px; gap:10px }
+.v-files .v-studio-link { height:36px; flex:none; padding:0 8px; margin-top:9px; font-weight:570 }
+.v-studio-link span { margin-left:auto; color:var(--muted); font-size:11px; font-weight:680; letter-spacing:.04em }
+.v-tabs { padding:0 10px; background:var(--panel-solid); border-bottom:1px solid var(--rule); height:49px; flex:none; gap:4px }
+.v-scroll-tabs { flex:1; height:100%; min-width:0; gap:4px; overflow-x:auto; scrollbar-width:none!important }
+.v-scroll-tabs>div { height:34px; border:1px solid transparent; padding:0 4px 0 10px; max-width:230px; border-radius:10px; color:var(--muted); flex:none; gap:6px }
+.v-scroll-tabs>div:hover { background:var(--hover) }
+.v-scroll-tabs>div.v-active-tab { color:var(--fg); background:var(--raised); border-color:var(--line); box-shadow:0 1px 4px #17274e0c }
+.v-scroll-tabs>div>button:first-child { height:30px; font-size:12px; font-weight:550; text-align:left }
+.v-scroll-tabs>div>button:first-child:hover { background:transparent!important }
+.v-scroll-tabs .v-active-tab button:first-child svg { color:var(--brand-text) }
+.v-scroll-tabs>div .v-icon { width:22px; height:22px; border-radius:6px }
+.v-scroll-tabs>div svg,.v-status svg.lucide { width:14px; height:14px }
+.v-scroll-tabs>div .v-icon svg { width:13px }
+.v-toolbar { flex:none; padding:0 clamp(12px,2.2cqw,26px); border-bottom:1px solid var(--line); gap:7px; height:61px }
+.v-crumb { flex:1; min-width:0; font-size:13px; gap:8px; font-weight:560; margin-right:6px; white-space:nowrap }
+.v-crumb>svg { color:var(--muted) }
+.v-crumb .v-star { height:26px; width:26px }
+.v-crumb .v-star svg { width:15px }
+.v-edit-bar { padding:6px 10px; gap:6px; border-bottom:1px solid var(--line); flex:none }
+.v-edit-bar .v-format { flex:1; min-width:0; overflow-x:auto; scrollbar-width:none }
+.v-format .v-icon { height:30px; width:30px }
+.v-format svg { width:16px }
+.v-format i,.v-pager i { margin:0 4px; height:16px; width:1px; background:var(--border); flex:none }
+.v-status { height:calc(36px + env(safe-area-inset-bottom)); flex:none; font-size:12px; color:var(--muted); padding:0 12px env(safe-area-inset-bottom); border-top:1px solid var(--line); gap:12px; white-space:nowrap }
+.v-status .v-spacer { flex:1 }
+.v-status button { height:29px; gap:5px; font-size:12px; color:var(--muted) }
+.v-status button:hover { color:var(--brand-text) }
+.v-sheets { display:flex; min-height:0; flex:1; overflow:hidden; container-type:inline-size }
+.v-write,.v-preview,.v-article { flex:1 1 0%; min-width:0; position:relative; min-height:0 }
+.v-write { display:flex; flex-direction:column }
+.v-sheets[data-view=split] .v-write { border-right:1px solid var(--rule) }
+.v-write textarea,.v-article {
+  font:420 var(--writing-size)/1.9 var(--sans); color:var(--fg); padding:clamp(18px,4cqw,50px) max(5cqw,(100cqw - 780px)/2);
+  overflow:auto; overflow-wrap:anywhere; tab-size:2;
+}
+.v-write textarea { flex:1; min-height:0; resize:none; width:100%; caret-color:var(--brand); white-space:pre-wrap; padding-bottom:22vh }
+.v-write textarea:focus-visible { outline:0 }
+.v-write textarea::selection { background:color-mix(in srgb,var(--brand) 24%,transparent) }
+.v-write textarea.v-mono { font-family:var(--mono); font-size:calc(var(--writing-size) - 1px); line-height:1.85 }
+.v-sheets[data-view=split] :is(textarea,.v-article) { padding:22px 24px 30vh }
+.v-write textarea.v-typewriter { padding-block:40vh; scroll-padding-block:38vh }
+.v-article { scroll-padding:24px; padding-bottom:20vh }
+.v-article:empty::before { content:'点击「源码」开始写作'; color:var(--muted) }
+.v-article :is(h1,h2,h3,h4,h5,h6) { letter-spacing:-.035em; line-height:1.4; margin:1.7em 0 .55em }
+.v-article h1 { font-size:2.05em }
+.v-article h2 { font-size:1.45em; padding-bottom:.25em; border-bottom:1px solid var(--line) }
+.v-article>:first-child { margin-top:0 }
+.v-article p { margin:0 0 1em }
+.v-article :is(a,button) { color:var(--brand-text); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--brand) 55%,transparent); text-underline-offset:.25em }
+.v-article button:disabled { color:var(--muted); text-decoration-style:dashed }
+.v-article blockquote { margin:1em 0; padding:.35em 1em; color:var(--secondary); border-left:3px solid var(--brand); background:var(--control) }
+.v-article blockquote p:last-child { margin:0 }
+.v-article :is(img,video) { max-width:100%; border-radius:12px }
+.v-article :is(pre,code) { background:var(--surface); border-radius:6px; font-size:.92em; padding:.14em .34em }
+.v-article pre { padding:1em; overflow:auto; line-height:1.6 }
+.v-article pre code { padding:0; background:none }
+.v-article table { border-collapse:collapse; width:100% }
+.v-article :is(th,td) { border:1px solid var(--border); padding:.45em .7em }
+.v-article th { background:var(--surface) }
+.v-preview { display:flex; overflow:hidden; align-items:center; justify-content:center; flex-direction:column; gap:20px; container-type:size;
+  background:radial-gradient(ellipse 68% 100% at 98% 0,var(--wash-b),transparent 94%),radial-gradient(ellipse 60% 90% at 0 99%,var(--wash-a),transparent 90%),var(--canvas) }
+.v-stage { position:relative; flex:none; aspect-ratio:16/9; width:min(94cqw,calc((100cqh - 106px)*16/9)); border-radius:clamp(7px,1.45cqw,18px);
+  overflow:hidden; box-shadow:0 16px 50px -20px #19162650,0 3px 8px #19162616,0 0 0 1px var(--line) }
+.v-pager { padding:5px; border-radius:30px; gap:4px; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; flex:none }
+.v-pager>span { min-width:54px; text-align:center }
+.v-pager small { font-size:12px; color:var(--muted); font-weight:470 }
+.v-pager .v-icon { border-radius:50%; color:var(--fg) }
+.v-inspect-tabs { border-bottom:1px solid var(--line); height:49px; gap:4px; padding:0 12px; flex:none }
+.v-inspect-tabs button { font-weight:540; justify-content:center; flex:1; color:var(--muted); height:31px }
+.v-inspect-tabs button[aria-pressed=true] { background:var(--glass-active); color:var(--fg); box-shadow:var(--shadow),0 0 0 1px var(--line) }
+.v-inspect-tabs button svg { width:15px }
+.v-inspect h3 { display:flex; align-items:center; margin:0; padding:18px 20px 10px; font-weight:580; color:var(--muted); font-size:12px; gap:8px }
+.v-outline,.v-links { min-height:0; overflow:auto; flex:1; padding:0 10px 20px }
+.v-inspect .v-outline button,.v-inspect .v-links button { width:100%; padding:10px 11px; text-align:left; gap:11px; margin:1px 0 }
+.v-inspect .v-outline button { padding-left:calc(10px + var(--level)*11px) }
+.v-outline small { font:500 11px/1.4 var(--mono); opacity:.72 }
+.v-links h3 { padding-left:10px }
+.v-inspect .v-links button { white-space:normal; overflow-wrap:anywhere }
+.v-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:12px }
+.v-empty>svg { width:36px; height:36px; color:var(--brand) }
+.v-empty h2,.v-empty p { margin:0 }
+.v-empty p { color:var(--muted) }
+.studio .v-modal,.v-menu { color:var(--fg); overflow:hidden; border:1px solid var(--glass-edge); box-shadow:0 18px 60px #15102329; border-radius:21px }
+.studio .v-modal { width:min(93vw,460px); margin:auto; max-height:90dvh; padding:0 }
+.v-modal[data-kind=quick] { width:min(93vw,590px); margin-top:12vh }
+.v-modal[data-kind=keys] { width:min(94vw,730px) }
+.v-modal form { display:flex; flex-direction:column; padding:22px; gap:15px; max-height:75dvh }
+.v-modal header,.v-modal footer { gap:8px; justify-content:space-between }
+.v-modal h2 { margin:0; font-size:18px; font-weight:670 }
+.v-modal :is(p,small) { font-size:13px; line-height:1.6; margin:0; color:var(--muted); overflow-wrap:anywhere }
+.v-modal .v-segment button { flex:1 }
+.v-modal footer { justify-content:flex-end; padding-top:5px }
+.v-error { color:var(--danger)!important }
+.v-input,.v-find input { background:var(--field-fill); border:1px solid var(--border); padding:0 12px; border-radius:11px; height:41px; gap:10px; min-width:0; flex:none }
+.v-input input { flex:1; width:0; outline:none!important }
+.v-input:focus-within { outline:2px solid var(--brand); outline-offset:1px }
+.v-keymap { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:5px 16px; overflow:auto; min-height:0; padding:4px }
+.v-keymap button { min-height:32px; padding:6px 9px }
+.v-keymap kbd,.v-menu kbd { background:var(--control); padding:2px 5px; border-radius:5px }
+.v-results { overflow:auto; padding:4px; min-height:0 }
+.v-modal .v-results button { width:100%; text-align:left; padding:10px 12px; margin:1px 0; gap:10px; font-size:14px }
+.v-results span { flex:1 }
+.v-results button[aria-current=true],.v-results button:hover { color:var(--brand-text); background:var(--warm) }
+.v-menu { position:fixed; margin:0; inset:118px 12px auto auto; width:246px; max-height:calc(100dvh - 130px); overflow:auto; padding:8px; border-radius:16px }
+@supports (position-anchor:--menu-anchor) {
+  .v-toolbar button[popovertarget] { anchor-name:--menu-anchor }
+  .v-menu { position-anchor:--menu-anchor; top:calc(anchor(bottom) + 5px); right:anchor(right) }
+}
+.v-menu button { padding:9px 10px; gap:10px; width:100%; text-align:left }
+.v-menu hr { border:0; border-top:1px solid var(--line); margin:5px }
+.v-find,.v-alert,.v-issue { background:var(--panel-solid); padding:7px 12px; gap:6px; flex-wrap:wrap; flex:none; border-bottom:1px solid var(--line) }
+.v-find input { height:32px; min-width:80px; flex:1; width:130px; border-radius:8px }
+.v-find small { color:var(--muted) }
+.v-alert,.v-issue { color:var(--danger); background:var(--warm); text-align:left; font-size:13px }
+.v-alert span { flex:1 }
+.v-alert button { font-weight:600 }
+.v-toast { position:fixed; bottom:54px; left:50%; translate:-50%; z-index:9; max-width:90%; background:var(--hint-background); color:white;
+  border-radius:21px; padding:10px 19px; font-size:13px; pointer-events:none; box-shadow:var(--shadow); overflow-wrap:anywhere }
+.v-scrim { background:var(--scrim); position:fixed; inset:0; z-index:3 }
+.v-slim .v-inspect,.v-small .v-files { position:fixed; inset:0 0 0 auto; z-index:4; width:min(88vw,315px);
+  padding-top:env(safe-area-inset-top); background:var(--panel-solid); box-shadow:0 5px 34px #19162623; animation:appear-up .2s ease }
+.v-small .v-files { inset:0 auto 0 0 }
+.v-focus .v-sheets[data-view=source] textarea { padding-inline:max(6cqw,(100cqw - 720px)/2) }
+@container (max-width:680px) {
+  .v-crumb>svg,.v-toolbar .v-segment span,.v-edit-bar>.v-btn span { display:none }
+  .v-toolbar { gap:3px }
+  .v-edit-bar { gap:1px }
+  .v-edit-bar>.v-btn { padding:0 7px }
+  .v-sheets[data-view=split] { flex-direction:column-reverse }
+  .v-sheets[data-view=split] .v-write { border:0; border-top:1px solid var(--line) }
+  .v-sheets[data-view=split] .v-preview { flex:none; height:min(49%,calc(56cqw + 55px)); gap:6px }
+  .v-sheets[data-view=split] .v-stage { width:min(96cqw,calc((100cqh - 57px)*16/9)) }
+  .v-sheets[data-view=split] .v-pager { padding:2px }
+  .v-status { gap:8px; padding-inline:8px }
+}
+@container (max-width:500px) {
+  .v-toolbar { padding:0 8px; height:54px; gap:4px }
+  .v-crumb { display:none }
+  .v-toolbar .v-segment { margin-right:auto }
+  .v-toolbar .v-primary { padding:0 12px }
+  .v-scroll-tabs>div { max-width:155px }
+  .v-tabs { padding-inline:5px }
+  .v-toolbar .v-segment button { padding-inline:9px }
+  .v-toolbar .v-segment svg { width:17px; height:17px }
+  .v-status { gap:6px }
+  .v-status button { font-size:11px }
+  .v-status>span:not(.v-spacer) { display:none }
+  .v-find { gap:2px; padding:5px }
+  .v-find input { width:90px; min-width:70px }
+  .v-pager { gap:1px }
+  .v-pager .v-icon { width:29px }
+  .v-sheets[data-view=split] :is(textarea,.v-article) { padding:14px }
+}
+@media (pointer:coarse) {
+  .v-file .v-star { opacity:.7 }
+  .v-file>button:first-child,.v-inspect .v-outline button { min-height:44px }
+  .v-files .v-icon { width:35px; height:36px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vault *, .vault *::before, .vault *::after { transition:none!important; animation:none!important }
+}

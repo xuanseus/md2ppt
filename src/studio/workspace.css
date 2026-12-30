@@ -1,0 +1,84 @@
+.playground {
+  min-width: 0; overflow: auto; padding: 6px calc(var(--gap) - 7px) calc(var(--gap) + env(safe-area-inset-bottom)) var(--gap);
+  scroll-padding-block: 15px; margin-right: 4px;
+}
+.work-area { width: 100%; max-width: 1280px; margin: 0 auto }
+.example-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(14px,2vh,22px) }
+.title-wrap { min-width: 0 }
+.title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px }
+.title-line h1 { font-size: clamp(23px,1.86vw,31px); font-weight: 730; line-height: 1.22; letter-spacing: -.034em; overflow-wrap: anywhere }
+.title-line code {
+  color: var(--muted); font-size: 12px; border-radius: 7px; padding: 4px 7px;
+  background: var(--control); line-height: 1.16;
+}
+.title-wrap p { font-size: 13px; line-height: 1.55; margin-top: 6px; color: var(--muted) }
+.title-line .return-examples { font-size: 12px; color: var(--brand-text); padding-inline: 7px; gap: 4px }
+.preview-actions { gap: 1px; padding: 3px }
+.preview-actions button { min-height: 33px; min-width: 33px; gap: 6px }
+.preview-actions button svg.lucide { width: 16px; height: 16px }
+.preview-actions .settings-btn { padding: 0 }
+.preview-frame {
+  position: relative; width: 100%; aspect-ratio: 16/9; overflow: clip;
+  border-radius: 19px; background: var(--panel-solid);
+  box-shadow: 0 0 0 .6px #0e0e2026,0 3px 5px -2px #15122525,0 13px 30px -14px #1b182638;
+}
+.preview-frame .md-stage { border-radius: inherit }
+.empty-preview { display: grid; place-items: center; color: var(--muted); height: 100% }
+.await-step { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; color: white; background: #14161c66 }
+.cue-bar {
+  gap: 5px; margin: 13px auto 0; width: fit-content; max-width: 100%; padding: 4px;
+  color: var(--secondary); font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.cue-bar .page-select { flex: 1 1 auto; min-width: 0; max-width: 22em }
+.cue-bar .page-select select {
+  border-radius: 999px; font-size: 12px; text-overflow: ellipsis;
+  background: transparent; border-color: transparent; height: 32px;
+}
+.cue-bar > :is(span:not(.glass-bubble),button) { flex: none }
+.cue-bar > span[aria-live] { padding: 0 7px; color: var(--muted) }
+.file-error {
+  padding: 11px 14px; background: var(--warm); margin-bottom: 14px;
+  border-radius: 12px; line-height: 1.6; color: var(--danger); overflow-wrap: anywhere;
+}
+.file-error button { text-decoration: underline; padding-inline: 6px; font-weight: 600 }
+@media (min-height:850px) {
+  .title-wrap p { font-size: 14px }
+  .playground { padding-top: 10px }
+}
+@media (max-width:1150px) {
+  .preview-actions button { padding-inline: 8px }
+  .preview-actions button span { display: none }
+}
+@media (max-width:900px) {
+  .title-line code { display: none }
+  .title-line { gap: 6px }
+}
+@media (max-width:780px) {
+  .playground {
+    margin: 0;
+    padding: 6px max(var(--gap),env(safe-area-inset-right)) calc(83px + env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left));
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); scrollbar-gutter: auto;
+  }
+  .example-title { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; margin-bottom: 14px; gap: 6px }
+  .title-line { gap: 3px; flex-wrap: nowrap; min-width: 0 }
+  .title-line h1 { font-size: clamp(18px,5.5vw,24px) }
+  .title-line .icon-btn { width: 37px; margin-left: -8px; flex: none; color: var(--secondary) }
+  .title-line .icon-btn svg { width: 19px; height: 19px }
+  .title-line .return-examples { flex: none; font-size: 12px; padding: 0 3px }
+  .title-wrap { display: contents }
+  .title-wrap p { grid-row: 2; grid-column: 1/-1; margin: 0; font-size: 13px }
+  .preview-actions button { min-height: 44px; min-width: 44px }
+  .preview-actions { gap: 0; padding: 2px }
+  .preview-frame { border-radius: 17px }
+  .cue-bar .page-select select { height: 44px }
+}
+@media (max-width:540px) {
+  .preview-frame { aspect-ratio: 1/1 }
+  .preview-frame:has([data-block=bento],[data-block=grid],[data-block=flow]) { aspect-ratio: 4/5 }
+  .cue-bar { gap: 1px }
+  .return-examples svg { display: none }
+}
+@media (max-width:370px) {
+  .preview-actions button { min-width: 34px }
+  .example-title:has(.return-examples) .title-line { flex-wrap: wrap }
+}

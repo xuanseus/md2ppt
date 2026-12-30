@@ -1,196 +1,128 @@
-import type {Plugin, ViteDevServer} from 'vite'
-import {defineConfig, loadEnv} from 'vite'
-import vue from '@vitejs/plugin-vue'
-import tailwindcss from '@tailwindcss/vite'
-import Components from 'unplugin-vue-components/vite'
-import AutoImport from 'unplugin-auto-import/vite'
-import {viteSingleFile} from 'vite-plugin-singlefile'
 import fs from 'node:fs'
 import path from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { viteSingleFile } from 'vite-plugin-singlefile'
+import { buildPlayer, packProject } from './scripts/player.mjs'
+import { mediaType } from './src/export/media'
+import { libraryPlugin } from './scripts/library'
 
-export default defineConfig(({mode}) => {
-    const env = loadEnv(mode, __dirname, '')
-    const mdFilePath = path.resolve(__dirname, env.VITE_MD_FILE_PATH || 'md/slides-ppt.md')
-    const assetsDir = path.resolve(__dirname, env.VITE_ASSETS_PATH || 'md/assets')
+/** Build the player once. In dev rebuild on the next export after code changes.
+ * The packaged editor carries the compressed runtime for offline exports. */
+function offlinePlugin(mdFile: string, assetsDir: string): Plugin {
+  const id = '\0virtual:offline'
+  let shell: Promise<string> | undefined
+  let project: Awaited<ReturnType<typeof packProject>> | undefined
+  let building = false
+  const player = () => shell ??= buildPlayer().catch(error => { shell = undefined; throw error })
+  return {
+    name: 'md2ppt-offline',
+    enforce: 'post',
+    configResolved(config) {
+      building = config.command === 'build'
+    },
+    resolveId(source) { if (source === 'virtual:offline') return id },
+    async load(source) {
+      if (source !== id) return
+      if (!building) return 'export const shellGzip = ""; export const bakedAssets = {}'
+      const html = await player()
+      project = await packProject(mdFile, assetsDir, html)
+      const encoded = gzipSync(html).toString('base64')
+      return `export const shellGzip = "${encoded}"; export const bakedAssets = ${JSON.stringify(project.assets)}`
+    },
+    configureServer(server) {
+      server.watcher.on('all', (_, file) => {
+        file = path.resolve(file)
+        if (file.startsWith(path.join(root,'src') + path.sep) || file === path.join(root,'index.html')) shell = undefined
+      })
+      server.middlewares.use('/__md2ppt/player', async (_req,res,next) => {
+        try {
+          res.setHeader('Content-Type','text/plain;charset=utf-8')
+          res.setHeader('Cache-Control','no-store')
+          res.end(await player())
+        } catch (err) { next(err) }
+      })
+    },
+    generateBundle: {
+      order: 'post',
+      handler(_,bundle) {
+        if (!project || !bundle['index.html']) return
+        const studio = bundle['index.html']
+        if (studio.type !== 'asset') return
+        this.emitFile({ type: 'asset', fileName: 'studio.html', source: studio.source })
+        studio.source = project.html
+      },
+    },
+  }
+}
 
-    function serveAssetsMiddleware(server: ViteDevServer) {
-        server.middlewares.use('/assets', (req, res, next) => {
-            const decodedUrl = decodeURIComponent(req.url || '')
-            const filePath = path.join(assetsDir, decodedUrl)
-            if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-                const ext = path.extname(filePath).toLowerCase()
-                const mime: Record<string, string> = {
-                    '.mp4': 'video/mp4',
-                    '.webm': 'video/webm',
-                    '.png': 'image/png',
-                    '.jpg': 'image/jpeg',
-                    '.jpeg': 'image/jpeg',
-                    '.gif': 'image/gif',
-                    '.svg': 'image/svg+xml',
-                    '.webp': 'image/webp',
-                }
-                res.setHeader('Content-Type', mime[ext] || 'application/octet-stream')
-                fs.createReadStream(filePath).pipe(res)
-            } else {
-                next()
-            }
-        })
-    }
+const root = import.meta.dirname
 
-    function copyAssetsPlugin(): Plugin {
-        return {
-            name: 'copy-assets-plugin',
-            closeBundle() {
-                const distRoot = path.resolve(__dirname, 'dist')
-                const assetsDir = path.join(distRoot, 'assets')
-                if (!fs.existsSync(assetsDir)) {
-                    fs.mkdirSync(assetsDir, {recursive: true})
-                }
-
-                // 移动 index.html 到 dist/assets/
-                const distHtml = path.join(distRoot, 'index.html')
-                if (fs.existsSync(distHtml)) {
-                    fs.renameSync(distHtml, path.join(assetsDir, 'index.html'))
-                }
-
-                // 复制项目资源文件到 dist/assets/
-                const sourceAssetsDir = path.resolve(__dirname, env.VITE_ASSETS_PATH)
-                if (fs.existsSync(sourceAssetsDir)) {
-                    const files = fs.readdirSync(sourceAssetsDir)
-                    for (const file of files) {
-                        const srcFile = path.join(sourceAssetsDir, file)
-                        const destFile = path.join(assetsDir, file)
-                        if (fs.statSync(srcFile).isFile() && !fs.existsSync(destFile)) {
-                            fs.copyFileSync(srcFile, destFile)
-                        }
-                    }
-                }
-
-                // 补充复制 public/ 资源到 dist/assets/（不覆盖已有的）
-                const publicDir = path.resolve(__dirname, 'public')
-                if (fs.existsSync(publicDir)) {
-                    const files = fs.readdirSync(publicDir)
-                    for (const file of files) {
-                        const dest = path.join(assetsDir, file)
-                        if (!fs.existsSync(dest)) {
-                            fs.copyFileSync(path.join(publicDir, file), dest)
-                        }
-                    }
-                }
-
-                // 复制 MD 到 dist/ 根目录
-                const mdFileName = path.basename(mdFilePath)
-                fs.copyFileSync(mdFilePath, path.join(distRoot, mdFileName))
-
-                // 清理 Vite 自动复制的 public/favicon.png（已在 assets/ 中）
-                for (const name of ['favicon.png']) {
-                    const f = path.join(distRoot, name)
-                    if (fs.existsSync(f)) fs.unlinkSync(f)
-                }
-
-                // 按构建平台复制对应的单文件启动脚本
-                const platformScripts: Record<string, string> = {
-                    win32: 'start.bat',     // 内嵌 PowerShell
-                    darwin: 'start.command', // 内嵌 Perl
-                    linux: 'start.sh',       // 内嵌 Perl
-                }
-                const scriptName = platformScripts[process.platform]
-                if (scriptName) {
-                    const src = path.resolve(__dirname, 'scripts', scriptName)
-                    if (fs.existsSync(src)) {
-                        fs.copyFileSync(src, path.join(distRoot, scriptName))
-                    }
-                }
-            },
+/** Live source, local assets, and the same baked-in document for file://. */
+function documentPlugin(mdFile: string, assetsDir: string): Plugin {
+  const id = '\0virtual:slides'
+  const name = path.basename(mdFile)
+  let outDir = ''
+  return {
+    name: 'md2ppt-document',
+    resolveId(source) { if (source === 'virtual:slides') return id },
+    load(source) {
+      if (source !== id) return
+      const raw = fs.readFileSync(mdFile, 'utf8')
+      return `export const fileName = ${JSON.stringify(name)}; export default ${JSON.stringify(raw)}`
+    },
+    configureServer(server) {
+      server.watcher.add(mdFile)
+      server.middlewares.use('/assets', (req, res, next) => {
+        let raw: string
+        try { raw = decodeURIComponent((req.url ?? '').split('?')[0]) }
+        catch { res.statusCode = 400; res.end(); return }
+        const file = path.resolve(assetsDir, '.' + raw)
+        const rel = path.relative(assetsDir, file)
+        if (!rel || rel.startsWith('..') || path.isAbsolute(rel) || !fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+          next()
+          return
         }
-    }
+        const real = path.relative(fs.realpathSync(assetsDir), fs.realpathSync(file))
+        if (real.startsWith('..') || path.isAbsolute(real)) { res.statusCode = 403; res.end(); return }
+        res.setHeader('Content-Type', mediaType(file) || 'application/octet-stream')
+        fs.createReadStream(file).on('error', next).pipe(res)
+      })
+    },
+    async handleHotUpdate(ctx) {
+      if (path.resolve(ctx.file) !== mdFile) return
+      const mod = ctx.server.moduleGraph.getModuleById(id)
+      if (mod) ctx.server.moduleGraph.invalidateModule(mod)
+      ctx.server.ws.send({ type: 'custom', event: 'md2ppt:document', data: await ctx.read() })
+      return []
+    },
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    writeBundle() {
+      // Never move index.html away from the document root. Relative asset links
+      // must work identically in Vite preview, the standalone server and file://.
+      if (fs.existsSync(assetsDir)) fs.cpSync(assetsDir, path.join(outDir, 'assets'), { recursive: true })
+      fs.copyFileSync(mdFile, path.join(outDir, name))
+      const script = process.platform === 'win32' ? 'start.bat' : process.platform === 'darwin' ? 'start.command' : 'start.sh'
+      const destination = path.join(outDir, script)
+      const source = fs.readFileSync(path.join(root, 'scripts', script), 'utf8')
+      fs.writeFileSync(destination, source.replace(/\r?\n/g, process.platform === 'win32' ? '\r\n' : '\n'))
+      if (process.platform !== 'win32') fs.chmodSync(destination, 0o755)
+    },
+  }
+}
 
-    function mdSlidesPlugin(): Plugin {
-        const virtualModuleId = 'virtual:slides'
-        const resolvedId = '\0' + virtualModuleId
-
-        return {
-            name: 'md-slides-plugin',
-            resolveId(id) {
-                if (id === virtualModuleId) return resolvedId
-            },
-            load(id) {
-                if (id === resolvedId) {
-                    let content = fs.readFileSync(mdFilePath, 'utf-8')
-                    // Markdown 中的资源路径保持为 ./assets/
-                    return `export default ${JSON.stringify(content)}`
-                }
-            },
-            transformIndexHtml(html, ctx) {
-                // 构建后 index.html 在 assets/ 子目录，favicon 路径需调整
-                if (ctx.bundle) {
-                    html = html.replace('./favicon.png', './assets/favicon.png')
-                }
-                // 标题去掉 .md 后缀
-                return html.replace(
-                    /<title>.*?<\/title>/,
-                    `<title>${path.basename(mdFilePath, '.md')}</title>`,
-                )
-            },
-            configureServer(server: ViteDevServer) {
-                // 直接提供 MD 原始文件（dev 模式下 polling fetch 需要）
-                const mdFileName = path.basename(mdFilePath)
-                server.middlewares.use(`/${mdFileName}`, (_req, res) => {
-                    const content = fs.readFileSync(mdFilePath, 'utf-8')
-                    res.setHeader('Content-Type', 'text/plain; charset=utf-8')
-                    res.end(content)
-                })
-                serveAssetsMiddleware(server)
-                server.watcher.add(mdFilePath)
-                const reloadModule = () => {
-                    const mod = server.moduleGraph.getModuleById(resolvedId)
-                    if (mod) {
-                        server.moduleGraph.invalidateModule(mod)
-                    }
-                    server.ws.send({type: 'full-reload'})
-                }
-                server.watcher.on('change', (file) => {
-                    if (file === mdFilePath) reloadModule()
-                })
-            },
-            configurePreviewServer(server) {
-                serveAssetsMiddleware(server as ViteDevServer)
-            },
-        }
-    }
-
-    return {
-        base: './', // 使用相对路径
-        plugins: [
-            vue(),
-            tailwindcss(),
-            AutoImport({
-                imports: ['vue'],
-                dts: 'auto-imports.d.ts',
-            }),
-            Components({
-                dts: 'components.d.ts',
-                dirs: ['src/components', 'src/layouts'],
-            }),
-            mdSlidesPlugin(),
-            copyAssetsPlugin(),
-            viteSingleFile(), // 将所有资源内联到 HTML 中
-        ],
-        server: {
-            open: true,
-            fs: {
-                allow: ['..'],
-            },
-        },
-        build: {
-            outDir: 'dist', // 构建产物输出到 dist
-            emptyOutDir: true,
-            rollupOptions: {
-                output: {
-                    inlineDynamicImports: true,
-                    manualChunks: undefined,
-                },
-            },
-        },
-    }
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, root, 'VITE_')
+  const md = path.resolve(root, env.VITE_MD_FILE_PATH || 'md/components-ppt.md')
+  const assets = path.resolve(root, env.VITE_ASSETS_PATH || 'md/assets')
+  return {
+    base: './',
+    publicDir: false,
+    plugins: [vue(), documentPlugin(md, assets), libraryPlugin(path.join(root,'md'),md), viteSingleFile(), offlinePlugin(md,assets)],
+    server: { open: true },
+    build: { outDir: 'dist', assetsInlineLimit: 1_000_000 },
+  }
 })

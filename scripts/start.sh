@@ -1,61 +1,53 @@
 #!/usr/bin/env bash
-# MD2PPT Startup Script — Linux (bash + embedded Perl HTTP server, zero deps)
+# Serve only the directory containing this launcher, on the loopback interface.
 set -e
-PORT=5173
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-URL="http://localhost:$PORT"
-
-# ── Check if already running ──────────────────────────────────────
-if command -v lsof &>/dev/null && lsof -i ":$PORT" -sTCP:LISTEN -t &>/dev/null; then
-    echo "MD2PPT is already running at $URL"
-elif command -v ss &>/dev/null && ss -tlnp 2>/dev/null | grep -q ":$PORT "; then
-    echo "MD2PPT is already running at $URL"
-else
-    echo "MD2PPT — $URL"
-    echo "Close this terminal to stop the server"
-    echo ""
-    xdg-open "$URL" 2>/dev/null || true
-    exec perl - "$PORT" "$SCRIPT_DIR" <<'PERL'
+base="$(cd "$(dirname "$0")" && pwd)"
+exec perl - "$base" <<'PERL'
 use strict;
 use warnings;
 use IO::Socket::INET;
-
-my $port   = shift || 5173;
-my $root   = shift || ".";
-
-my %mime = (
-  html=>"text/html; charset=utf-8", js=>"application/javascript",
-  css=>"text/css", md=>"text/markdown; charset=utf-8",
-  png=>"image/png", jpg=>"image/jpeg", jpeg=>"image/jpeg",
-  svg=>"image/svg+xml", webp=>"image/webp", gif=>"image/gif",
-  mp4=>"video/mp4", webm=>"video/webm", ico=>"image/x-icon", json=>"application/json",
+use Cwd 'abs_path';
+my $root = abs_path(shift);
+my %types = (
+  html=>'text/html; charset=utf-8', md=>'text/markdown; charset=utf-8',
+  markdown=>'text/markdown; charset=utf-8', js=>'application/javascript', css=>'text/css',
+  png=>'image/png', jpg=>'image/jpeg', jpeg=>'image/jpeg', svg=>'image/svg+xml',
+  webp=>'image/webp', avif=>'image/avif', gif=>'image/gif', ico=>'image/x-icon',
+  mp4=>'video/mp4', webm=>'video/webm', mp3=>'audio/mpeg', json=>'application/json',
 );
-
-sub ct { my($e)=$_[0]=~/\.([^.]+)$/; $e?($mime{lc$e}||"application/octet-stream"):"application/octet-stream" }
-
-sub safe { my $p="$root$_[0]"; $p=~s!/\.(?=/|$)!!g; 1 while$p=~s!/[^/]+/\.\.(?=/|$)!!g; $p=~/^\Q$root\E/&&-f$p?$p:undef }
-
-sub res {
-  my($c,$b,$t)=@_;$t||="text/plain; charset=utf-8";
-  my$s={200=>"OK",404=>"Not Found",500=>"Error"}->{$c}||"OK";
-  "HTTP/1.1 $c $s\r\nContent-Type: $t\r\nContent-Length: ".length($b)."\r\nConnection: close\r\n\r\n$b"
+sub bind_local {
+  return IO::Socket::INET->new(LocalAddr=>'127.0.0.1', LocalPort=>shift,
+    Proto=>'tcp', Listen=>8, ReuseAddr=>1);
 }
-
-my $srv=IO::Socket::INET->new(LocalAddr=>"0.0.0.0",LocalPort=>$port,Proto=>"tcp",Listen=>5,ReuseAddr=>1)
-  or die"Cannot bind port $port: $!\n";
-print "Listening on $port\n";
-
-while(my$c=$srv->accept()){
-  my$l=<$c>;next unless$l;
-  my($m,$p)=split' ',$l;next unless$m&&$m eq"GET";
-  $p="/assets/index.html"if$p eq"/"||$p eq"/index.html";
-  $p=~s/\?.*$//; my$f=safe($p);
-  if($f){open(my$fh,"<:raw",$f)||(print$c res(500,$!));my$b=do{local$/;<$fh>};print$c res(200,$b,ct($f))}
-  else{print$c res(404,"Not Found")}
-  close$c
+my $socket = bind_local($ENV{MD2PPT_PORT} // 5173) || bind_local(0)
+  or die "Cannot start the local server: $!\n";
+my $url = 'http://127.0.0.1:'.$socket->sockport.'/';
+$| = 1;
+$SIG{PIPE} = 'IGNORE';
+print "MD2PPT $url\nClose this terminal to stop the server.\n";
+system('xdg-open', $url) unless $ENV{MD2PPT_NO_OPEN};
+while (my $c = $socket->accept) {
+  my $line = <$c>;
+  next unless $line;
+  while (defined(my $header = <$c>)) { last if $header =~ /^\r?\n$/ }
+  my ($method,$path) = split ' ', $line;
+  my $status = '404 Not Found';
+  my $body = 'Not Found';
+  my $type = 'text/plain';
+  if ($path && ($method eq 'GET' || $method eq 'HEAD')) {
+    $path =~ s/\?.*//;
+    $path =~ s/%([A-Fa-f0-9]{2})/chr(hex($1))/eg;
+    $path = '/studio.html' if $path eq '/';
+    my $file = $path =~ m{^/} && $path !~ /\0/ ? abs_path($root.$path) : undef;
+    if (defined($file) && index($file, "$root/")==0 && -f $file && open(my $fh,'<:raw',$file)) {
+      $status = '200 OK';
+      $body = do { local $/; <$fh> } // '';
+      $type = $types{lc($1)} || 'application/octet-stream' if $file =~ /\.([^.]+)$/;
+      close($fh);
+    }
+  }
+  print $c "HTTP/1.1 $status\r\nContent-Type: $type\r\nContent-Length: ".length($body)."\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n";
+  print $c $body unless $method eq 'HEAD';
+  close $c;
 }
 PERL
-fi
-
-# ── Open browser ──────────────────────────────────────────────────
-xdg-open "$URL" 2>/dev/null || true

@@ -36,7 +36,9 @@ dist-ssr
 
 # Local documents, media and trash. Only the bundled demos are shared.
 /md/*
-!/md/slides-ppt.md
+!/md/components-ppt.md
+!/md/追光手记-ppt.md
+!/md/workshop-ppt.md
 
 # Exports, visual reviews and local test artifacts
 /exports/

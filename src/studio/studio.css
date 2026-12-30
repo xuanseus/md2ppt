@@ -1,0 +1,81 @@
+@import './toolbar.css';
+@import './catalog.css';
+@import './workspace.css';
+
+.studio {
+  --bar-h: clamp(72px,8.6vh,84px);
+  --edge: clamp(12px,1.15vw,22px);
+  --gap: clamp(16px,1.7vw,30px);
+  --panel-inset: clamp(14px,1.23vw,22px);
+  --panel-radius: 23px;
+  --left-w: clamp(200px,16.7vw,265px);
+  --right-w: clamp(262px,21.4vw,332px);
+  --wash-a: #ffdac46b;
+  --wash-b: #d2dff691;
+  --wash-c: #f6d9c859;
+  --canvas: #eff0f4;
+  background:
+    radial-gradient(ellipse 58% 88% at 4% -12%,var(--wash-a),transparent 95%),
+    radial-gradient(ellipse 58% 82% at 100% 1%,var(--wash-b),transparent 95%),
+    radial-gradient(ellipse 57% 50% at 90% 99%,var(--wash-c),transparent 100%),var(--canvas);
+  display: grid; grid-template-rows: auto minmax(0,1fr); height: 100%; color: var(--fg);
+  padding-top: env(safe-area-inset-top);
+}
+.studio[data-skin=dark] {
+  --wash-a: #8a432c48; --wash-b: #43558145; --wash-c: #80452f21; --canvas: #15161b;
+}
+.studio :is(.catalog-list,.playground,.inspector-body,.editor-code textarea,.guide-dialog,.tile-grid,.collection-content > nav) {
+  scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; overscroll-behavior: contain;
+}
+.workspace {
+  display: grid; grid-template-columns: var(--left-w) minmax(0,1fr) var(--right-w);
+  min-height: 0; padding-inline: max(var(--edge),env(safe-area-inset-left)) max(var(--edge),env(safe-area-inset-right));
+}
+.workspace > :is(.left-panel,.right-panel) {
+  min-height: 0; min-width: 0; border-radius: var(--panel-radius); overflow: clip;
+  --material: var(--chrome);
+}
+.workspace > div:is(.left-panel,.right-panel) { margin-bottom: max(var(--edge),env(safe-area-inset-bottom)); padding-bottom: 8px }
+.studio dialog { padding: 0; color: var(--fg) }
+.studio dialog[open] { animation: appear-up .21s cubic-bezier(.16,.8,.38,1) }
+.studio dialog::backdrop { background: var(--scrim); backdrop-filter: var(--scrim-filter) }
+.studio dialog:is(.left-panel,.right-panel) {
+  --material: var(--sheet);
+  width: min(356px,calc(100vw - 24px)); max-width: none;
+  inset: max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  margin: 0; max-height: none; height: auto; --panel-inset: 18px;
+}
+.studio dialog.left-panel { width: min(298px,calc(100vw - 36px)) }
+.studio dialog.right-panel { margin-left: auto }
+.guide-dialog { width: min(570px, 92vw); max-height: 86dvh; border-radius: 23px; box-shadow: 0 12px 60px #1b192332 }
+.guide-dialog header { position: sticky; top: 0; z-index: 1; background: var(--panel-solid); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 14px 24px }
+.guide-dialog h2 { display: flex; align-items: center; gap: 8px; font-size: 17px }
+.guide-dialog section { line-height: 1.75; padding: 22px 26px 30px; color: var(--secondary) }
+.guide-dialog h3 { color: var(--fg); font-size: 15px; margin-bottom: 6px }
+.guide-dialog h3:not(:first-child) { margin-top: 20px }
+.guide-dialog code { background: var(--warm); color: var(--brand-text); padding: 1px 4px; border-radius: 4px }
+.guide-dialog pre { background: var(--control); padding: 12px 14px; border-radius: 8px; overflow: auto; font-size: 13px; margin: 14px 0 }
+.guide-dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 18px; margin-bottom: 0 }
+.guide-dialog dd { margin: 0 }
+.guide-dialog dt { font-weight: 600; color: var(--fg) }
+
+
+@media (max-width:1050px) {
+  .workspace { grid-template-columns: var(--left-w) minmax(0,1fr); padding-right: 0 }
+}
+@media (max-width:780px) {
+  .studio { --bar-h: 68px; --edge: clamp(10px,3.4vw,20px); --gap: var(--edge) }
+  .workspace { grid-template-columns: minmax(0,1fr); padding: 0 }
+}
+@media (max-width:540px) {
+  .guide-dialog section { padding: 17px }
+  .guide-dialog dl { grid-template-columns: 1fr; row-gap: 3px }
+  .guide-dialog dd { margin-bottom: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio *, .studio *::before, .studio *::after { transition: none !important; animation: none !important }
+}
+@media (max-height:460px) and (max-width:780px) {
+  .studio { --bar-h: 55px }
+  .resource-tabs button { flex-direction: row; min-height: 35px }
+}

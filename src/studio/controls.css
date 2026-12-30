@@ -1,0 +1,138 @@
+/* Shared form controls for the studio and standalone player. */
+.icon-btn,.text-action {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 999px;
+  width: 32px; height: 32px; color: var(--muted); transition: background .15s,color .15s;
+}
+.text-action { gap: 6px; width: auto; padding-inline: 8px; font-size: 13px; font-weight: 520 }
+.text-action svg.lucide { width: 15px; height: 15px }
+:is(.icon-btn,.text-action):hover:enabled { background: var(--hover); color: var(--fg) }
+.icon-btn:disabled,.text-action:disabled { opacity: .38 }
+.inspector { --field-h: clamp(33px,4vh,38px); --sides: var(--panel-inset) }
+.inspector-title,.inspector-title h2,.settings-section summary { display: flex; align-items: center; gap: 8px }
+.inspector-title {
+  min-height: clamp(56px,7.5vh,68px); padding: 0 calc(var(--sides) - 6px) 0 var(--sides);
+  border-bottom: 1px solid var(--line);
+}
+.inspector-title h2 { font-size: 16px; font-weight: 660; letter-spacing: -.012em }
+.inspector-title h2 svg.lucide { width: 18px; height: 18px; stroke-width: 1.95 }
+.inspector-title .text-action { margin-left: auto; font-size: 12px }
+.inspector-body { overflow-y: auto; flex: 1; min-height: 0; padding-bottom: 12px; scroll-padding: 10px }
+.settings-section { margin-inline: var(--sides); padding-block: clamp(9px,1.6vh,16px) }
+.settings-section[open] { padding-bottom: clamp(15px,2.3vh,23px) }
+.settings-section + .settings-section { border-top: 1px solid var(--line) }
+.settings-section summary { min-height: 27px; font-size: 14px; font-weight: 630; line-height: 1.5; border-radius: 7px }
+.settings-section summary svg.lucide:not(.fold) { width: 16px; color: var(--secondary) }
+.settings-section summary:hover { color: var(--brand-text) }
+.settings-section[open] summary { margin-bottom: clamp(9px,1.45vh,16px) }
+.theme-picker,.field-list { display: flex; flex-direction: column; gap: clamp(9px,1.4vh,14px); min-width: 0 }
+.theme-picker { gap: clamp(10px,1.7vh,16px) }
+.select-box { display: grid; align-items: center; position: relative; min-width: 0 }
+.select-box select,.property-line .input,.unit-input {
+  width: 100%; min-width: 0; min-height: var(--field-h,36px); color: var(--fg);
+  padding: 0 11px; border-radius: 10px; border: 1px solid var(--border);
+  font-size: 13px; box-shadow: 0 1px 2px #080b1d05;
+  transition: border-color .15s,background .2s; background: var(--field-fill);
+}
+.select-box select { appearance: none; padding-right: 29px; white-space: nowrap; text-overflow: ellipsis }
+.select-box option { background: var(--panel-solid); color: var(--fg) }
+.select-box select:hover:enabled,.property-line .input:hover,.unit-input:hover { border-color: var(--muted) }
+.select-box svg.lucide { width: 15px; height: 15px; position: absolute; right: 9px; color: var(--muted); pointer-events: none }
+.block-select select,.theme-picker > .select-box select { font-weight: 550 }
+.select-box:focus-within,.unit-input:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; border-radius: 10px }
+.select-box select:focus-visible,.unit-input input:focus-visible { outline: none }
+.select-box select:disabled { opacity: .6; cursor: default }
+.swatches { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); align-items: center; margin-inline: -3px }
+.swatches button {
+  display: grid; place-items: center; min-height: 34px; position: relative; border-radius: 12px;
+}
+.swatches button::before {
+  content: ''; width: clamp(24px,1.92vw,29px); max-width: calc(100% - 7px); aspect-ratio: 1;
+  position: absolute; border-radius: 50%; background: linear-gradient(135deg,var(--base) 49%,var(--swatch) 51%);
+  box-shadow: inset 0 0 0 1px #80808a32,0 1px 2px #19142310;
+  transition: scale .15s;
+}
+.swatches button[aria-pressed=true]::before { outline: 2px solid var(--brand); outline-offset: 2px }
+.swatches button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px }
+.swatches button:hover::before { scale: 1.08 }
+.swatches button svg.lucide {
+  width: 15px; height: 15px; stroke-width: 3; color: white;
+  filter: drop-shadow(0 .5px 1.5px #121215e6);
+}
+.property-line {
+  display: grid; min-width: 0; grid-template-columns: 64px minmax(0,1fr);
+  align-items: center; gap: 9px; font-size: 13px; color: var(--secondary);
+}
+.property-line.range-line { grid-template-columns: minmax(0,1fr) auto; gap: 11px }
+.range-line > label { display: grid; align-items: center; grid-template-columns: 64px minmax(0,1fr); gap: 9px }
+.property-line input[type=range] {
+  width: 100%; min-width: 0; padding: 0; appearance: none; border-radius: 6px; cursor: pointer;
+  height: 30px; background: linear-gradient(to right,var(--brand) 0 var(--percentage),var(--border) var(--percentage) 100%) center / 100% 5px no-repeat;
+}
+.property-line input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 .5px #17161b20,0 2px 5px #13152142;
+  transition: scale .18s cubic-bezier(.22,1.2,.3,1);
+}
+.property-line input[type=range]::-moz-range-thumb {
+  width: 17px; height: 17px; border-radius: 50%; background: #fff;
+  border: 1px solid #17161b20; box-shadow: 0 2px 5px #13152142;
+}
+.property-line input[type=range]:is(:hover,:focus-visible)::-webkit-slider-thumb { scale: 1.12 }
+.property-line input[type=range]:active::-webkit-slider-thumb { scale: 1.24; box-shadow: 0 0 0 4px #ff763032,0 2px 6px #0003 }
+.unit-input { display: flex; align-items: center; justify-content: center; gap: 4px; width: 63px; padding-inline: 6px; min-height: calc(var(--field-h) - 2px) }
+.unit-input input { flex: 1; min-width: 0; padding: 0; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield }
+.unit-input:has(span) input { text-align: right }
+.unit-input span { text-align: left; color: var(--muted); font-size: 11px; min-width: 16px }
+.unit-input input::-webkit-inner-spin-button,.unit-input input::-webkit-outer-spin-button { appearance: none }
+.segments {
+  display: flex; align-items: stretch; padding: 3px; min-height: var(--field-h);
+  border-radius: 11px; font-variant-numeric: tabular-nums; background: var(--control);
+}
+.segments button { flex: 1; min-width: 0; border-radius: 8px; font-size: 13px; color: var(--secondary); transition: color .15s,background .15s }
+.segments button[aria-pressed=true] { font-weight: 660; color: var(--fg); background: var(--raised); box-shadow: 0 1px 4px #0b0a211f }
+.segments button:hover { color: var(--brand-text) }
+.transparency-switch { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 38px; font-size: 13px; font-weight: 530 }
+.transparency-switch span { margin-left: auto; background: var(--muted); width: 38px; height: 23px; border-radius: 999px; padding: 3px; transition: background .18s }
+.transparency-switch span::before { content:''; display: block; background: white; width: 17px; height: 17px; border-radius: 50%; box-shadow: 0 1px 3px #18162144; transition: translate .25s cubic-bezier(.2,1.12,.24,1) }
+.transparency-switch[aria-checked=true] span { background: #168547 }
+.transparency-switch[aria-checked=true] span::before { translate: 15px }
+@media (max-width:1050px), (pointer:coarse) {
+  .inspector { --field-h: 44px; --sides: 20px }
+  .field-list { gap: 13px }
+  .swatches button { min-height: 44px }
+  .swatches button::before { width: 27px }
+  .settings-section summary,.transparency-switch { min-height: 44px }
+  .property-line input[type=range] { height: 44px }
+  .segments button { min-height: 38px }
+  .icon-btn,.text-action { height: 44px; min-width: 44px }
+  .settings-section { padding-block: 12px 16px }
+}
+@media (forced-colors:active) {
+  .swatches button,.segments button[aria-pressed=true],.transparency-switch span { border: 1px solid ButtonText }
+  .transparency-switch span::before { background: ButtonText }
+  .property-line input[type=range], .select-box select { appearance: auto }
+}
+
+
+.search-box {
+  display: flex; align-items: center; flex: none; gap: 8px; min-width: 0; min-height: 37px;
+  border-radius: 999px; background: var(--control); color: var(--muted); padding-inline: 12px 9px;
+  box-shadow: inset 0 .5px 1.5px #1015270d; transition: box-shadow .17s;
+}
+.search-box :is(svg,kbd) { pointer-events: none }
+.search-box input { min-width: 0; flex: 1; align-self: stretch; font-size: 13px; padding: 0; color: var(--fg) }
+.search-box input:focus-visible { outline: none }
+.search-box:focus-within { box-shadow: 0 0 0 2px var(--focus); background: var(--field-fill) }
+.search-box input::placeholder { color: var(--muted) }
+.search-box input::-webkit-search-cancel-button { display: none }
+.search-box button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; margin-right: -4px }
+.search-box button:hover { background: var(--hover) }
+@media (max-width:780px), (pointer:coarse) {
+  .search-box input { font-size: 16px }
+  .search-box button { width: 40px; height: 40px }
+}
+.search-box kbd { display: grid; place-items: center; border: 1px solid var(--line); background: var(--field-fill); width: 21px; height: 21px; border-radius: 7px; font-size: 12px }
+.search-empty { color:var(--muted); font-size:14px; text-align: center; display: grid; grid-column: 1/-1; justify-items: center; gap: 9px; margin-top: 30px }
+.search-empty svg.lucide { width: 30px; height: 30px; stroke-width: 1.45 }
+.search-empty button { background: var(--control); border-radius: 999px; padding: 8px 14px; color: var(--brand-text); font-weight: 590 }
+.search-empty button:hover { background: var(--warm) }

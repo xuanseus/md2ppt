@@ -1,87 +1,68 @@
 @echo off
 setlocal
 title MD2PPT
-
-:: ── Check if already running ──────────────────────────────────────
-netstat -ano | findstr :5173 | findstr LISTENING >nul 2>nul
-if %ERRORLEVEL% EQU 0 (
-    echo MD2PPT is already running at http://localhost:5173
-    start http://localhost:5173
-    exit
-)
-
-echo MD2PPT - http://localhost:5173
-echo Close this window to stop the server
-
-:: ── Self-extract: pass this file to PowerShell ────────────────────
-::     Everything after <#PS#> is pure PowerShell — batch never reaches it.
-set "ROOT=%~dp0"
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$env:MD2PPT_ROOT='%ROOT:\=\\%'; $c=(Get-Content '%~f0' -Raw); Invoke-Expression ($c -replace '(?s).*?\x3c#PS#\x3e\r?\n', '')"
-exit /b
-<#PS#>
-# ═══════════════════════════════════════════════════════════════════
-# MD2PPT Local Server — PowerShell (Windows zero deps, HttpListener)
-# ═══════════════════════════════════════════════════════════════════
-$port    = 5173
-$root    = $env:MD2PPT_ROOT.TrimEnd('\')
-
-$mime = @{
+set "MD2PPT_SCRIPT=%~f0"
+powershell.exe -NoProfile -Command "$src=Get-Content -Raw -Encoding UTF8 -LiteralPath $env:MD2PPT_SCRIPT; & ([scriptblock]::Create(($src -split '(?m)^#POWERSHELL#\r?$',2)[1]))"
+exit /b %ERRORLEVEL%
+#POWERSHELL#
+$ErrorActionPreference = 'Stop'
+$root = [IO.Path]::GetDirectoryName($env:MD2PPT_SCRIPT).TrimEnd('\') + '\'
+$port = if ($env:MD2PPT_PORT) { [int]$env:MD2PPT_PORT } else { 5173 }
+$types = @{
     '.html' = 'text/html; charset=utf-8'
-    '.js'   = 'application/javascript'
-    '.css'  = 'text/css'
-    '.md'   = 'text/markdown; charset=utf-8'
-    '.png'  = 'image/png'
-    '.jpg'  = 'image/jpeg'
+    '.md' = 'text/markdown; charset=utf-8'
+    '.markdown' = 'text/markdown; charset=utf-8'
+    '.js' = 'application/javascript'
+    '.css' = 'text/css'
+    '.png' = 'image/png'
+    '.jpg' = 'image/jpeg'
     '.jpeg' = 'image/jpeg'
-    '.svg'  = 'image/svg+xml'
+    '.svg' = 'image/svg+xml'
     '.webp' = 'image/webp'
-    '.gif'  = 'image/gif'
-    '.mp4'  = 'video/mp4'
+    '.avif' = 'image/avif'
+    '.gif' = 'image/gif'
+    '.mp4' = 'video/mp4'
     '.webm' = 'video/webm'
-    '.ico'  = 'image/x-icon'
+    '.mp3' = 'audio/mpeg'
+    '.ico' = 'image/x-icon'
 }
 
+# A running development server may own 5173. Never redirect to an unrelated app.
+$ports = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port
+while ($ports -contains $port) { $port++ }
+$url = "http://localhost:$port/"
 $listener = New-Object System.Net.HttpListener
-$listener.Prefixes.Add("http://localhost:$port/")
+$listener.Prefixes.Add($url)
 
 try {
     $listener.Start()
-    Start-Process "http://localhost:$port"
-    Write-Host "Listening on $port" -ForegroundColor Green
-
+    Write-Host "MD2PPT $url"
+    Write-Host 'Close this window to stop the server.'
+    if (-not $env:MD2PPT_NO_OPEN) { Start-Process $url }
     while ($listener.IsListening) {
         $ctx = $listener.GetContext()
-        $reqPath = $ctx.Request.Url.LocalPath
-
-        # Route / → /assets/index.html
-        if ($reqPath -eq '/' -or $reqPath -eq '/index.html') {
-            $reqPath = '/assets/index.html'
-        }
-
-        # Remove query string
-        $q = $reqPath.IndexOf('?')
-        if ($q -ge 0) { $reqPath = $reqPath.Substring(0, $q) }
-
-        # Normalize and serve
-        $filePath = $root + ($reqPath.Replace('/', '\'))
-
+        $res = $ctx.Response
         try {
-            $full = [IO.Path]::GetFullPath($filePath)
-            if ($full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path $full -PathType Leaf)) {
-                $ctx.Response.ContentType = $mime[[IO.Path]::GetExtension($full).ToLower()]
-                if (-not $ctx.Response.ContentType) { $ctx.Response.ContentType = 'application/octet-stream' }
-                $bytes = [IO.File]::ReadAllBytes($full)
-                $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
-            } else {
-                $ctx.Response.StatusCode = 404
-            }
+            $path = $ctx.Request.Url.LocalPath.TrimStart('/')
+            if (-not $path) { $path = 'studio.html' }
+            $full = [IO.Path]::GetFullPath($root + $path.Replace('/', '\'))
+            if ($ctx.Request.HttpMethod -notin @('GET','HEAD')) {
+                $res.StatusCode = 405
+            } elseif ($full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -and [IO.File]::Exists($full)) {
+                $mime = $types[[IO.Path]::GetExtension($full)]
+                if (-not $mime) { $mime = 'application/octet-stream' }
+                $res.ContentType = $mime
+                $res.Headers['Cache-Control'] = 'no-cache'
+                $stream = [IO.File]::OpenRead($full)
+                try {
+                    $res.ContentLength64 = $stream.Length
+                    if ($ctx.Request.HttpMethod -eq 'GET') { $stream.CopyTo($res.OutputStream) }
+                } finally { $stream.Dispose() }
+            } else { $res.StatusCode = 404 }
         } catch {
-            $ctx.Response.StatusCode = 500
+            try { $res.StatusCode = 500 } catch {}
+        } finally {
+            try { $res.Close() } catch {}
         }
-        $ctx.Response.Close()
     }
-} finally {
-    try { $listener.Stop() } catch {}
-    try { $listener.Close() } catch {}
-}
+} finally { $listener.Close() }

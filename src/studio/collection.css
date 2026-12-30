@@ -1,0 +1,67 @@
+.studio .collection { width: min(1340px,94vw); height: 88dvh; max-width: 96vw; max-height: 92dvh; border-radius: 25px; overflow: hidden; box-shadow: 0 15px 65px #16172025 }
+.collection-body { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) }
+.collection-head { display: flex; align-items: center; gap: 16px; padding: 17px 22px; border-bottom: 1px solid var(--line) }
+.collection-head h2 { font-size: 18px; font-weight: 680 }
+.collection-head .icon-btn { margin-left: auto }
+.collection-head .export-collection { margin-left: auto; white-space: nowrap }
+.collection-head .export-collection + .icon-btn { margin-left: 0 }
+.collection-head .search-box { width: min(26vw,320px); min-height: 38px }
+.placement { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 3px; border-radius: 13px; font-size: 13px; color: var(--secondary); background: var(--control) }
+.placement button { padding: 8px 10px; border-radius: 10px }
+.placement button[aria-pressed=true] { font-weight: 600; color: var(--brand-text); background: var(--raised); box-shadow: 0 1px 3px #17191c18 }
+.collection-content { display: grid; grid-template-columns: 175px minmax(0,1fr); min-height: 0 }
+.collection-content > nav { display: flex; flex-direction: column; gap: 3px; padding: 14px 12px; border-right: 1px solid var(--line); overflow: auto; scrollbar-width: thin }
+.collection-content > nav button { display: flex; align-items: center; gap: 5px; color: var(--secondary); min-height: 37px; padding: 0 12px; border-radius: 12px; font-size: 13px; white-space: nowrap }
+.collection-content > nav button span { font-size: 12px; margin-left: auto; font-variant-numeric: tabular-nums; opacity: .8 }
+.collection-content > nav button:hover { background: var(--surface) }
+.collection-content > nav button[aria-pressed=true] { background: var(--warm); color: var(--brand-text); font-weight: 620 }
+.collection-content > nav button svg.lucide { width: 14px; height: 14px }
+.tile-grid {
+  display: grid; align-content: start; grid-template-columns: repeat(auto-fill,minmax(min(263px,100%),1fr));
+  gap: 18px; padding: 20px; overflow: auto; background: var(--control); scrollbar-width: thin; overscroll-behavior: contain;
+}
+.example-tile { position: relative; --tile-curve: 19px; --media-inset: 7px; min-width: 0; border-radius: var(--tile-curve); box-shadow: 0 0 0 1px var(--line),0 2px 8px #100d2110; background: var(--panel-solid); transition: transform .2s, box-shadow .2s }
+.example-tile:hover, .example-tile:focus-within { transform: translateY(-2px); box-shadow: 0 0 0 1px #f86c37,0 5px 15px #19191c0c }
+.tile-target { display: block; width: 100%; padding: var(--media-inset); text-align: left; border-radius: inherit }
+.mini-stage { aspect-ratio: 16/9; border-radius: calc(var(--tile-curve) - var(--media-inset)); width: 100%; overflow: hidden; background: var(--control); box-shadow: 0 0 0 1px #17192108 }
+.tile-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 11px 34px 6px 7px }
+.tile-caption button { font-weight: 610 }
+.tile-caption button::after { content: ''; position: absolute; inset: 0; border-radius: var(--tile-curve) }
+.tile-caption small { font-size: 12px; color: var(--muted) }
+.tile-star { position: absolute; right: 8px; bottom: 6px }
+.tile-star[aria-pressed=true] { color: var(--brand) }
+@media (max-width: 940px) {
+  .export-collection span { display: none }
+  .collection-content { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); min-width: 0 }
+  .collection-content > nav { flex-direction: row; padding: 6px 12px; border-bottom: 1px solid var(--line) }
+  .collection-content > nav button { gap: 8px; min-height:40px }
+  .collection-head { flex-wrap: wrap; padding: 12px; gap: 8px }
+  .collection-head h2 { font-size: 15px }
+  .collection-head .search-box { flex: 1; max-width: 280px; min-width: 80px }
+  .placement { order: 3; width: 100% }
+  .placement button { flex: 1; padding-inline: 3px; font-size: 12px }
+  .tile-grid { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px; gap: 12px }
+  .tile-caption small { display: none }
+  .tile-caption button { font-size: 12px }
+}
+@media (max-width: 480px) {
+  .placement { display: grid; grid-template-columns: repeat(2,1fr) }
+  .collection-head .search-box { order: 4; flex-basis: 100%; max-width: none; min-height: 40px }
+  .collection-head .search-box input { font-size: 15px }
+  .example-tile { --media-inset: 5px; --tile-curve: 15px }
+  .tile-caption { padding: 9px 33px 6px 4px; min-height: 35px; align-items: center }
+  .tile-grid { gap: 9px; padding: 9px }
+  .tile-star { right: 1px; bottom: 2px; min-width: 36px; height: 36px }
+  .tile-star svg.lucide { width: 15px; height: 15px }
+}
+
+@media (max-width: 365px) {
+  .tile-grid { grid-template-columns: 1fr }
+}
+@media (max-height:450px) {
+  .studio .collection { height: 96dvh; max-height: 96dvh }
+  .collection-head { padding-block: 6px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .example-tile:hover,.example-tile:focus-within { transform:none }
+}
