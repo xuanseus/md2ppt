@@ -22,4 +22,30 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-__pycache__
+
+# Machine-specific settings and credentials
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local documents, media and trash. Only the bundled demos are shared.
+/md/*
+!/md/slides-ppt.md
+
+# Exports, visual reviews and local test artifacts
+/exports/
+/docs/stage-review/
+/docs/ui-review/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+Thumbs.db

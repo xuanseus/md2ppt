@@ -10,8 +10,8 @@ import path from 'node:path'
 
 export default defineConfig(({mode}) => {
     const env = loadEnv(mode, __dirname, '')
-    const mdFilePath = path.resolve(__dirname, env.VITE_MD_FILE_PATH)
-    const assetsDir = path.resolve(__dirname, env.VITE_ASSETS_PATH || '../assets')
+    const mdFilePath = path.resolve(__dirname, env.VITE_MD_FILE_PATH || 'md/slides-ppt.md')
+    const assetsDir = path.resolve(__dirname, env.VITE_ASSETS_PATH || 'md/assets')
 
     function serveAssetsMiddleware(server: ViteDevServer) {
         server.middlewares.use('/assets', (req, res, next) => {
