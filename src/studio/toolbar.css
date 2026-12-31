@@ -12,7 +12,7 @@
   min-height: 44px;
   color: var(--fg); font-size: 21px; font-weight: 780; letter-spacing: -.055em;
 }
-.logo svg { width: 35px; height: auto; filter: drop-shadow(0 2px 2px #dc480d21) }
+.logo img { width: 35px; height: auto; filter: drop-shadow(0 2px 2px #dc480d21) }
 .library-entry {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 42px; padding: 0 15px; border-radius: 999px; white-space: nowrap;
@@ -127,7 +127,7 @@
 @media (max-width:780px) {
   .studio-bar { gap: 4px }
   .logo { font-size: 19px; gap: 7px }
-  .logo svg { width: 31px }
+  .logo img { width: 31px }
   .library-entry { min-height: 44px }
   .resource-tabs {
     z-index: 5; position: fixed; inset: auto 0 max(12px,env(safe-area-inset-bottom)); margin: 0 auto;
@@ -159,7 +159,7 @@
 }
 @media (max-width:370px) {
   .workspace-nav { gap: 4px }
-  .logo svg { width: 25px }
+  .logo img { width: 25px }
   .library-entry { padding-inline: 7px; font-size: 13px; gap: 4px }
   .library-entry svg.lucide { width: 16px; height: 16px }
   .bar-actions { gap: 5px }

@@ -335,12 +335,7 @@ onBeforeUnmount(() => {
     <header class="studio-bar">
       <nav class="workspace-nav" aria-label="工作区">
         <a class="logo" href="#studio/bento" aria-label="MD2PPT 组件中心" @click.prevent="chooseBlock('bento'); section = 'components'">
-          <svg fill="none" viewBox="0 0 40 34" aria-hidden="true">
-            <path fill="#FFB197" d="M2 4.5a3 3 0 0 1 3-3h22.5a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" />
-            <path fill="#fff" d="M5 9a4.5 4.5 0 0 1 4.5-4.5H32A4.5 4.5 0 0 1 36.5 9v18A4.5 4.5 0 0 1 32 31.5H9.5A4.5 4.5 0 0 1 5 27z" />
-            <rect x="7" y="6.5" width="32" height="26" rx="4" fill="#F5632C" />
-            <path fill="#fff" d="M19 14.6a1 1 0 0 1 1.5-.86l9 5a1 1 0 0 1 0 1.74l-9 5a1 1 0 0 1-1.5-.87z"/>
-          </svg>
+          <img src="../../public/favicon.png?inline" width="35" height="35" alt="">
           <span>MD2PPT</span>
         </a>
         <button type="button" class="library-entry" title="打开文稿库，管理文章和幻灯片" @click="emit('library')">

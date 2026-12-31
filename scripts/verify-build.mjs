@@ -14,6 +14,8 @@ const source = resolve(root,env.VITE_MD_FILE_PATH || 'md/components-ppt.md')
 const assetsDir = resolve(root,env.VITE_ASSETS_PATH || 'md/assets')
 const { module: pack } = await runnerImport(resolve(root,'src/export/package.ts'),{ root, configFile:false })
 const input = await readFile(source,'utf8')
+const icon = await readFile(resolve(root,'public/favicon.png'))
+const iconUrl = 'data:image/png;base64,' + icon.toString('base64')
 
 for (const file of ['index.html','studio.html']) {
   const parseErrors = []
@@ -23,6 +25,7 @@ for (const file of ['index.html','studio.html']) {
   const { window } = new JSDOM(await readFile(resolve(out,file),'utf8'), { virtualConsole })
   assert.deepEqual(parseErrors, [], file + ' 内嵌内容解析失败')
   const { document } = window
+  assert.ok(document.querySelector('link[rel="icon"]')?.getAttribute('href') === iconUrl, file + ' 项目图标未内嵌')
   assert.ok(document.getElementById('app'),'缺少应用容器')
   assert.equal(document.querySelectorAll('script[src],link[rel="stylesheet"],link[rel="modulepreload"]').length,0,'构建仍需外部脚本或样式')
   const scripts = document.querySelectorAll('script[type=module]')

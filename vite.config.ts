@@ -34,7 +34,10 @@ function offlinePlugin(mdFile: string, assetsDir: string): Plugin {
     configureServer(server) {
       server.watcher.on('all', (_, file) => {
         file = path.resolve(file)
-        if (file.startsWith(path.join(root,'src') + path.sep) || file === path.join(root,'index.html')) shell = undefined
+        if (file.startsWith(path.join(root,'src') + path.sep) ||
+            file === path.join(root,'index.html') || file === path.join(root,'public','favicon.png')) {
+          shell = undefined
+        }
       })
       server.middlewares.use('/__md2ppt/player', async (_req,res,next) => {
         try {
