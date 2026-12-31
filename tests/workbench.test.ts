@@ -18,11 +18,12 @@ afterEach(()=>{
 const waitUpdate = async () => { await nextTick(); await nextTick() }
 const project = '# 开场 {layout: cover}\n\n---\n\n## 正文\n内容\n\n---\n\n## 收尾\n结束'
 
-async function openWorkbench(name = 'project', first = 1) {
-  vi.stubGlobal('innerWidth',1280)
+async function openWorkbench(name = 'project', first = 1, width = 1280) {
+  vi.stubGlobal('innerWidth',width)
   const page = ref(first)
   const selected = ref(name)
   const preview = vi.fn<(deck:Deck, page:number)=>void>()
+  const openLibrary = vi.fn()
   const warnings: string[] = []
   const app = createApp({
     setup(){
@@ -30,7 +31,7 @@ async function openWorkbench(name = 'project', first = 1) {
       return ()=>h(Studio, {
         project:'示例-ppt', projectSource:project, projectPage:page.value, name:selected.value, palette,
         reduced:true, visible:true, onProjectPage:index=>{page.value=index},
-        onSelect:id=>{selected.value=id}, onPreview:preview,
+        onSelect:id=>{selected.value=id}, onPreview:preview, onLibrary:openLibrary,
       })
     },
   })
@@ -55,8 +56,16 @@ async function openWorkbench(name = 'project', first = 1) {
     select.dispatchEvent(new Event('change',{bubbles:true}))
     await waitUpdate()
   }
-  return {host,page,preview,stage,source,button,choose}
+  return {host,page,preview,stage,source,button,choose,openLibrary}
 }
+
+it.each([1280, 390])('opens the library directly from workspace navigation at %ipx', async width=>{
+  const {host, button, openLibrary} = await openWorkbench('bento', 0, width)
+  const entry = host.querySelector('nav[aria-label="工作区"] button')
+  expect(entry?.textContent?.trim()).toBe('文稿库')
+  await button('文稿库')
+  expect(openLibrary).toHaveBeenCalledTimes(1)
+})
 
 it('keeps editor appearance separate from the deck, selection and unsaved Markdown',async()=>{
   const {host,stage,source,button}=await openWorkbench('bento')

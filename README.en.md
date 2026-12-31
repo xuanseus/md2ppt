@@ -38,7 +38,7 @@ In either tour, press `Esc` to edit the current example. Page numbers in links s
 
 ### Document library and keyboard shortcuts
 
-Open 文稿库 from the header or the presentation menu on small screens. Search names and text, star documents, switch tabs or browse the file tree. Use `[[note]]` or `[[folder/note|title]]` to link notes. The right panel shows headings, outgoing links and backlinks. A transcript and its sibling `-ppt.md` deck link to one another. Update references after changing a file's name or directory.
+Open 文稿库 next to the MD2PPT icon in the top-left corner on desktop or mobile. Search names and text, star documents, switch tabs or browse the file tree. Use `[[note]]` or `[[folder/note|title]]` to link notes. The right panel shows headings, outgoing links and backlinks. A transcript and its sibling `-ppt.md` deck link to one another. Update references after changing a file's name or directory.
 
 - In development the local library reads and writes `md/`. Creating, importing, moving, trashing and restoring files affect that directory. Saving checks the last known contents on disk. The project entry and built-in examples have fixed paths. The trash lives in `md/.md2ppt-trash/`. Hidden folders, links, `assets` and files over 8 MB are skipped.
 - In `dist/studio.html` the library uses browser storage. Download your files before clearing browser data. In both modes save drafts before closing the browser tab. A status label distinguishes local files from browser storage.

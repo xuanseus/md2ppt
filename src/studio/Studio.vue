@@ -333,15 +333,20 @@ onBeforeUnmount(() => {
 <template>
   <div class="studio" :data-skin="skin" :data-opaque="opaque || undefined" :data-still="reduced || undefined">
     <header class="studio-bar">
-      <a class="logo" href="#studio/bento" aria-label="MD2PPT 组件中心" @click.prevent="chooseBlock('bento'); section = 'components'">
-        <svg fill="none" viewBox="0 0 40 34" aria-hidden="true">
-          <path fill="#FFB197" d="M2 4.5a3 3 0 0 1 3-3h22.5a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" />
-          <path fill="#fff" d="M5 9a4.5 4.5 0 0 1 4.5-4.5H32A4.5 4.5 0 0 1 36.5 9v18A4.5 4.5 0 0 1 32 31.5H9.5A4.5 4.5 0 0 1 5 27z" />
-          <rect x="7" y="6.5" width="32" height="26" rx="4" fill="#F5632C" />
-          <path fill="#fff" d="M19 14.6a1 1 0 0 1 1.5-.86l9 5a1 1 0 0 1 0 1.74l-9 5a1 1 0 0 1-1.5-.87z"/>
-        </svg>
-        MD2PPT
-      </a>
+      <nav class="workspace-nav" aria-label="工作区">
+        <a class="logo" href="#studio/bento" aria-label="MD2PPT 组件中心" @click.prevent="chooseBlock('bento'); section = 'components'">
+          <svg fill="none" viewBox="0 0 40 34" aria-hidden="true">
+            <path fill="#FFB197" d="M2 4.5a3 3 0 0 1 3-3h22.5a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" />
+            <path fill="#fff" d="M5 9a4.5 4.5 0 0 1 4.5-4.5H32A4.5 4.5 0 0 1 36.5 9v18A4.5 4.5 0 0 1 32 31.5H9.5A4.5 4.5 0 0 1 5 27z" />
+            <rect x="7" y="6.5" width="32" height="26" rx="4" fill="#F5632C" />
+            <path fill="#fff" d="M19 14.6a1 1 0 0 1 1.5-.86l9 5a1 1 0 0 1 0 1.74l-9 5a1 1 0 0 1-1.5-.87z"/>
+          </svg>
+          <span>MD2PPT</span>
+        </a>
+        <button type="button" class="library-entry" title="打开文稿库，管理文章和幻灯片" @click="emit('library')">
+          <LibraryBig aria-hidden="true" />文稿库
+        </button>
+      </nav>
       <LiquidGlass as="nav" class="resource-tabs" aria-label="设计资源" focusgroup="toolbar inline wrap"
         :bubble="false" :style="{ '--tab-index': tabIndex, '--tab-count': Object.keys(sections).length }">
         <span class="tab-selection" aria-hidden="true" />
@@ -359,10 +364,6 @@ onBeforeUnmount(() => {
             <BookOpen /><span>使用指南</span>
           </button>
           <i class="tool-divider" aria-hidden="true" />
-          <button class="draft-btn" type="button" title="文稿库 · 管理多份 Markdown" aria-label="文稿库"
-            @click="emit('library')">
-            <LibraryBig /><span>文稿库</span>
-          </button>
           <input ref="file" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden @change="openFile">
           <button class="open-btn" type="button" title="打开本地 Markdown" aria-label="打开 MD" @click="file?.click()">
             <FolderOpen /><span>打开 MD</span>
@@ -391,7 +392,6 @@ onBeforeUnmount(() => {
           <button type="button" aria-label="放映选项" title="放映选项" popovertarget="play-menu"><ChevronDown /></button>
         </div>
         <div popover id="play-menu" class="play-menu frosted" ref="playMenu">
-          <button v-if="narrow" type="button" @click="playMenu?.hidePopover?.();emit('library')"><LibraryBig /><b>文稿库</b></button>
           <button type="button" @click="open('deck')"><FileText /><span><b>{{ composing ? '放映项目原稿' : '项目文稿' }}</b><small>{{ project }}</small></span></button>
           <button type="button" aria-label="编辑项目副本" @click="projectCopy"><FilePenLine /><span><b>编辑文稿副本</b><small>插入组件和布局，保留源文件</small></span></button>
           <button v-if="!composing" type="button" :disabled="exporting" @click="saveHTML(filename,source)"><FileDown /><span><b>导出当前示例 HTML</b><small>{{ item.title }} · 含当前修改</small></span></button>
