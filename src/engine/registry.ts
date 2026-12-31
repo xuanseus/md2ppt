@@ -39,17 +39,6 @@ export const placementFields: Record<string, Field> = {
 }
 
 const common = { ...motionFields, ...placementFields }
-const aliases: Options = {
-  'fade-in': 'fade', 'fade-in-up': 'fade-up', 'fade-in-down': 'slide-down',
-  'fade-in-left': 'slide-left', 'fade-in-right': 'slide-right', 'slide-in-up': 'fade-up',
-  'slide-in-left': 'slide-left', 'slide-in-right': 'slide-right', 'zoom-in': 'scale',
-  'bounce-in': 'pop', 'stagger-fade-up': 'stagger-up', 'flip-in-x': 'flip', 'flip-in-y': 'turn',
-  'stagger-fade-left': 'stagger-left', 'stagger-fade-right': 'stagger-right',
-  'stagger-bounce': 'stagger-pop', 'fade-out': 'fade', 'slide-out-left': 'slide-left',
-}
-export function motionName(name: string) {
-  return Object.hasOwn(aliases, name) ? aliases[name] : name
-}
 
 export function createRegistry(definitions: Definition[]) {
   const byName = new Map<string, Definition>()
@@ -70,7 +59,6 @@ export function createRegistry(definitions: Definition[]) {
     const fields = { ...common, ...spec.fields }
     for (const [key, field] of Object.entries(fields)) {
       let value = Object.hasOwn(attrs, key) ? attrs[key] : String(field.initial)
-      if (key === 'anim') value = motionName(value)
       if (field.type === 'range') {
         const n = numberIn(value, field.min, field.max, field.initial)
         if (n !== Number(value) || !value.trim()) issue(`${field.label}应在 ${field.min} 和 ${field.max} 之间`)

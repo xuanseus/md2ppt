@@ -11,7 +11,6 @@ import { allExamples, insertSnippet, locateSourceLine, matches } from '../src/st
 import { quartile, treemap, waterfall } from '../src/blocks/geometry'
 import { walkNodes, type BlockNode } from '../src/engine/model'
 import demo from '../md/components-ppt.md?raw'
-import traditional from './fixtures/legacy.md?raw'
 
 const parse = (text: string) => compile(text,library)
 afterEach(() => sessionStorage.clear())
@@ -85,10 +84,10 @@ describe('composer', () => {
   })
 
   it('changes a single page heading, preserving labels, other options and all body lines',()=>{
-    const input = '# 封面\n---\n## 标题 {layout: content} {label: "一，二", anim: fade-in-up}\n**演示**\n---\n# 结束'
+    const input = '# 封面\n---\n## 标题 {layout: content} {label: "一，二", anim: fade-up}\n**演示**\n---\n# 结束'
     const changed = updatePageHeader(updatePageHeader(input,3,'scene','orbit'),3,'title','新标题')
     expect(changed.split('\n').filter((_,i)=>i!==2)).toEqual(input.split('\n').filter((_,i)=>i!==2))
-    expect(changed).toContain('anim: fade-in-up')
+    expect(changed).toContain('anim: fade-up')
     const { pages,issues } = parse(changed)
     expect(issues).toEqual([])
     expect(pages[1]).toMatchObject({ title:'新标题',options:{layout:'content',scene:'orbit',label:'一，二',anim:'fade-up'} })
@@ -190,18 +189,13 @@ describe('composer', () => {
   })
 })
 
-it('keeps the 9-page tutorial, 15 core blocks, and the original Markdown example readable', () => {
+it('renders the 9-page tutorial with all 15 core blocks', () => {
   const {pages,issues} = parse(demo)
   expect(issues).toEqual([])
   expect(pages).toHaveLength(9)
   const blocks = new Set<string>()
   pages.forEach(page=>walkNodes(page.nodes,n=>blocks.add(n.name)))
   expect(blocks).toEqual(new Set(library.definitions.slice(0,15).map(d=>d.name)))
-  const old = parse(traditional)
-  expect(old.issues).toEqual([])
-  expect(old.pages.length).toBeGreaterThanOrEqual(25)
-  expect(old.pages[0].options.layout).toBe('cover')
-  expect(old.pages.some(page=>page.options.layout==='two-column' && page.nodes.length===2)).toBe(true)
 })
 
 it('keeps chart proportions and cumulative values correct', () => {

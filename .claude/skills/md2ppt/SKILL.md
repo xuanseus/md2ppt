@@ -55,7 +55,7 @@ npm run md2ppt -- examples opening practice steps quiz
 - 同页 `slider` 或 `counter` 以 `bind` 共享变量，`metric` 和 `progress` 接收同名值。`factor` 是乘法倍率，例如 20 人为满额时设置 `factor: 5` 得到百分比。每页重新初始化。
 - 围栏代码标注语言，保留原有缩进。`code-focus` 的行号从 1 开始，`lines: "1|2-3|1,4"` 表示三步。`terminal` 中 `$ ` 开头的行是命令，其余行是模拟输出。展示组件语法本身请使用围栏代码。
 - 图片使用 `./assets/` 前缀并保留原路径。单独展示视频或大图时，可用 `---` 分页，将 `<video controls src="./assets/demo.mp4"></video> {layout: media-hero}` 写在同一行。正文配图用 `![说明](./assets/photo.jpg)`，多图可用 `gallery` 或 `media-grid`。不凭空添加本地文件。
-- 可继续使用常用标题布局。封面有 `cover`、`cover-split`、`cover-minimal`。章节有 `section`、`section-icon`、`section-number`。讲解有 `content`、`content-centered`、`content-cards`、`code-full`。双栏和对比有 `two-column`、`two-top-bottom`、`two-asymmetric`、`comparison`、`comparison-cards`，各列以单独一行的 `**粗体小标题**` 分组。其他常用形式有 `stats`、`stats-grid`、`stats-inline`、`quote`、`quote-large`、`timeline`、`timeline-horizontal`、`list`、`list-numbered`、`list-checklist`。
+- 标题的 `layout` 参数使用内置布局名。封面有 `cover`、`cover-split`、`cover-minimal`。章节有 `section`、`section-icon`、`section-number`。讲解有 `content`、`content-centered`、`content-cards`、`code-full`。双栏和对比有 `two-column`、`two-top-bottom`、`two-asymmetric`、`comparison`、`comparison-cards`，各列以单独一行的 `**粗体小标题**` 分组。其他常用形式有 `stats`、`stats-grid`、`stats-inline`、`quote`、`quote-large`、`timeline`、`timeline-horizontal`、`list`、`list-numbered`、`list-checklist`。
 
 ## 组合与联动
 

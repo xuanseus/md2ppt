@@ -17,7 +17,7 @@ const parse = (md: string) => compile(md, registry)
 describe('document compiler', () => {
   it('keeps panel headings, nested blocks, media, rules and literal directives in the correct scope', () => {
     const source = [
-      '# 封面 {layout: cover, anim: fade-in-up}', '---', '## 交互', ':::grid {cols: 2}', ':::tabs',
+      '# 封面 {layout: cover, anim: fade-up}', '---', '## 交互', ':::grid {cols: 2}', ':::tabs',
       '#### 甲', '<img src="./sample.png">', '---', '#### 乙', ':::steps', '- A', '- B', ':::',
       ':::', ':::','````md', '```js', ':::quiz', '---', '# 内部标题', '```', '````',
       '~~~html', '<video>', '---', '~~~', '## 结束',

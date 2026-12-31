@@ -112,7 +112,7 @@ Please follow the corridor on the right.
 - A standalone HTML `<img>` or `<video>` can create a media slide. Keep images in the text with `![Description](./assets/photo.jpg)`. Built-in [sample images](docs/asset-notes.md) are called `summit`, `lake` and `ridge`.
 - Fenced code preserves literal headings and directives. JavaScript, TypeScript, HTML, CSS, JSON, Java, Python, Shell and SQL have bundled highlighting. Other languages render as plain text. Terminal blocks show simulated input and output.
 
-Common existing tags including `{layout: cover}`, `{layout: two-column}`, `{layout: stats-grid}` and `{anim: fade-in-up}` still work in the unified renderer. Some visual details and exit effects have changed. IDs such as `field` identify recipes in the studio. Copy the recipe's Markdown into your deck.
+Add `{layout: cover, anim: fade-up}` to a heading for a cover that fades in from below. For two columns or a grid of figures, use `two-column` or `stats-grid`. IDs such as `field` identify recipes in the studio. Copy the recipe's Markdown into your deck.
 
 In a client that supports project skills, provide a draft or invoke `/md2ppt`. The [generation skill](.agents/skills/md2ppt/SKILL.md) selects real component and layout examples, writes a sibling `-ppt.md`, adds motion, validates the result and opens the standalone player. The client handles the editorial work when you send a draft. A file added to the project is also available in the library.
 

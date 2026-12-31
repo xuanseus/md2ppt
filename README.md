@@ -123,7 +123,7 @@ npm run dev
 - 单独一行的 HTML `<img>` 或 `<video>` 可生成媒体页。要将图片留在正文中，使用 `![图片说明](./assets/photo.jpg)`。`summit`、`lake`、`ridge` 是内置[示例图](docs/asset-notes.md)。
 - 代码围栏内原样保留标题、分页符和组件语法。JavaScript、TypeScript、HTML、CSS、JSON、Java、Python、Shell、SQL 有内置高亮，其他语言显示为纯文本。终端组件只模拟输入和输出。
 
-常用旧文稿中的 `{layout: cover}`、`{layout: two-column}`、`{layout: stats-grid}`、`{anim: fade-in-up}` 等写法可以继续使用。新版本使用统一渲染引擎，旧模板的像素细节和退场动画不逐项复刻。布局手册里的 `field` 等名称是编辑器示例 ID，使用时请复制其 Markdown。
+在标题末尾添加 `{layout: cover, anim: fade-up}` 可设置封面和向上浮现动画。双栏和数据页可以用 `two-column` 和 `stats-grid`。要使用 `field` 等组合布局，请从布局手册复制完整的 Markdown 结构。
 
 ### 从演讲稿生成
 

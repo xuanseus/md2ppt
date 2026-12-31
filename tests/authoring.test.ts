@@ -10,7 +10,14 @@ import { checkDeck } from '../src/export/check'
 describe('skill authoring helpers',()=>{
   it('catches gallery IDs mistaken for syntax and unsupported page effects',()=>{
     expect(checkDeck('# 开场 {layout: opening, anim: spinny, transition: vault}',document).issues).toHaveLength(3)
-    expect(checkDeck('# 开场 {layout: cover, anim: fade-in-up, transition: dissolve}',document).issues).toEqual([])
+    expect(checkDeck('# 开场 {layout: cover, anim: fade-up, transition: dissolve}',document).issues).toEqual([])
+  })
+  it('reports unregistered animation names on both the page and its blocks',()=>{
+    const source = '# 开场 {anim: zoom-in}\n:::callout {anim: zoom-in}\n提示\n:::'
+    expect(checkDeck(source,document).issues).toMatchObject([
+      {line:1, message:expect.stringContaining('zoom-in')},
+      {line:2, message:expect.stringContaining('zoom-in')},
+    ])
   })
   it('uses the live gallery and preserves each example through repeated motion passes',()=>{
     expect(allExamples).toHaveLength(130)

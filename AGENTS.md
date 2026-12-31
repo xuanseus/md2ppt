@@ -42,7 +42,7 @@ VITE_ASSETS_PATH=md/assets
 - 页外层使用独占一行的 `---` 分页。`#` 到 `######` 标题通常另起一页。带 `layout` 的标题会把更深且未声明布局的标题保留在同一页。
 - `:::组件名 {参数: 值}` 开始一块，独占一行的 `:::` 结束一块。组件中的标题和分页线保留在内部。`grid`、`bento`、`card` 支持嵌套。`tabs`、`accordion`、`split` 等用 `####` 划分面板。
 - 代码围栏内的标题、分页线和标记原样显示。单独一行的 HTML `<img>`、`<video>` 可抽出媒体页。正文配图使用 `![图片说明](./assets/photo.jpg)`。
-- 常见的 `{layout: cover}`、`{layout: two-column}`、`{layout: comparison}`、`{layout: stats-grid}` 及 `{anim: fade-in-up}` 等写法由统一渲染引擎解析。旧模板的个别视觉和退场效果有变化。
+- 标题可用 `{layout: cover}`、`{layout: two-column}`、`{layout: comparison}`、`{layout: stats-grid}` 指定页面布局，用 `{anim: fade-up}` 等指定入场动画。组合布局需插入完整的 Markdown 结构。
 - `trigger: step` 让组件等待下一次推进。`anim` 选择 28 个入场效果之一，`none` 关闭入场。支持 `duration`、`delay`、`ease` 和 `stagger`。面板内部的步骤独立操作。
 - `chart`、`donut`、`radar` 可用 `advance: step` 逐点讲解。`scatter`、`kpi`、`treemap`、`slope` 和 `table` 用同名 `sync` 组按标签联动。`caption` 指定只在总览和搜索里出现的名称。参见[追光手记](md/追光手记-ppt.md)。
 - 7 个主题套件为 Realtime Beats、Animal Island、Holo Sci-Fi、Pixel Island、水墨中国、Cyberpunk 2077 和 Pixel Retro，各有 6 套配色。`scene` 可选 `auto`、`plain`、`wave`、`orbit`、`hills`、`mesh`、`dots`、`pixels`。

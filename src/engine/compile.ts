@@ -1,6 +1,6 @@
 import type { BlockNode, Deck, DocNode, Slide } from './model'
 import { codeFence, closing, heading, opening, parseOptions, readTitle } from './syntax'
-import { motionName, type Registry } from './registry'
+import type { Registry } from './registry'
 import { groupContent } from './layout'
 
 const MAX_DEPTH = 20
@@ -123,7 +123,6 @@ export function compile(source: string, registry: Registry): Deck {
         continue
       }
       commit(i)
-      if (options.anim) options.anim = motionName(options.anim)
       Object.assign(page, { title, level, options, line: at })
       continue
     }
